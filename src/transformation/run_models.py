@@ -24,12 +24,15 @@ def run(con, layer, name):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("layer", choices=("silver", "gold"))
-    parser.add_argument("model", nargs="?", choices=("payments", "requests", "fornecedores", "centros_custo", "solicitantes"))
+    parser.add_argument("model", nargs="?")
     args = parser.parse_args()
+    available = sorted(p.stem for p in (MODELS / args.layer).glob("*.sql"))
+    if args.model and args.model not in available:
+        parser.error("Modelo invalido. Disponiveis: " + ", ".join(available))
+    models = [args.model] if args.model else available
+    if not models:
+        parser.error("Nenhum modelo encontrado")
     with duckdb.connect(str(DB)) as con:
         setup(con)
-        models = [args.model] if args.model else sorted(p.stem for p in (MODELS / args.layer).glob("*.sql"))
-        if not models:
-            parser.error("Nenhum modelo encontrado")
         for name in models:
             run(con, args.layer, name)
