@@ -1,5 +1,6 @@
-"""Execução local em modo diagnóstico; sem envio e sem chamadas externas."""
+"""DAG local: fetch_requests -> run_agent -> validate_decision -> save_results -> export_predictions."""
 import argparse
+import json
 import sys
 from pathlib import Path
 from datetime import datetime, timezone
@@ -10,7 +11,52 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.agent.retrieval import fetch_requests
-from src.agent.agent import process_request
+from src.agent.agent import run_agent
+from src.agent.guardrails import validate_decision
+
+def save_results(records, out):
+    out.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(records).to_parquet(out / "agent_audit.parquet", index=False)
+
+def export_predictions(records, out):
+    # Diagnósticos e falhas de configuração não são predições válidas.
+    if not records or any(r["status_execucao"] not in ("CONCLUIDO", "IDENTIDADE_INVALIDA") for r in records):
+        print("Exportação de predições desabilitada: processamento incompleto.")
+        return
+    columns = {"id_pedido": "Id_pedido", "acao": "acao", "protocolo": "Protocolo",
+               "arquivo": "Arquivo", "motivo": "Justificativa", "resposta_rascunho": "resposta_rascunho"}
+    pd.DataFrame(records)[list(columns)].rename(columns=columns).to_csv(
+        out / "predicoes_parcial.csv", index=False, encoding="utf-8")
+
+def pipeline(limit=10, pedido=None, provider=None, policy_text=None):
+    records = []
+    with duckdb.connect(str(ROOT / "data/olx.duckdb"), read_only=True) as con:
+        requests = fetch_requests(con, limit, pedido)
+        for request in requests:
+            start = perf_counter()
+            execution = run_agent(con, request, provider, policy_text)
+            final, status, reason = validate_decision(request, execution)
+            original = execution["decision"] or {}
+            records.append({**final,
+                "acao_llm": original.get("acao"),
+                "decisao_llm_json": json.dumps(original, ensure_ascii=False, default=str),
+                "acao_final": final["acao"],
+                "guardrail_status": status,
+                "guardrail_motivo": reason,
+                "guardrail_interveio": status == "REPROVADO",
+                "status_execucao": execution["status"],
+                "llm_executado": execution["status"] == "CONCLUIDO" or execution["status"].startswith("FALHA_"),
+                "consultas": len(execution["searches"]),
+                "tempo_execucao_ms": round((perf_counter() - start)*1000, 2),
+                "data_execucao": datetime.now(timezone.utc).isoformat()})
+    if not records:
+        print("Nenhuma solicitação encontrada.")
+        return records
+    out = ROOT / "outputs"
+    save_results(records, out)
+    export_predictions(records, out)
+    print(pd.DataFrame(records).groupby(["acao_final", "guardrail_status"]).size().to_string())
+    return records
 
 def main():
     parser = argparse.ArgumentParser()
@@ -19,23 +65,8 @@ def main():
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit deve ser positivo")
-    results = []
-    with duckdb.connect(str(ROOT / "data/olx.duckdb"), read_only=True) as con:
-        for request in fetch_requests(con, args.limit, args.pedido):
-            start = perf_counter()
-            result = process_request(con, request)
-            result["tempo_execucao_ms"] = round((perf_counter() - start) * 1000, 2)
-            result["data_execucao"] = datetime.now(timezone.utc).isoformat()
-            results.append(result)
-    if not results:
-        print("Nenhuma solicitação encontrada.")
-        return
-    out = ROOT / "outputs"
-    out.mkdir(exist_ok=True)
-    df = pd.DataFrame(results)
-    df.to_parquet(out / "agent_diagnostic.parquet", index=False)
-    print(df.groupby(["acao", "guardrail_status"]).size().to_string())
-    print("Modo diagnóstico: não representa avaliação de um LLM.")
+    print("Modo diagnóstico: provedor LLM não configurado.")
+    pipeline(args.limit, args.pedido)
 
 if __name__ == "__main__":
     main()
