@@ -1,4 +1,4 @@
-"""Política provisória: precisa ser conferida com o documento oficial."""
+"""Controle determinístico; regras a conferir com a política local oficial."""
 def identity_ok(request):
     return request.get("status_identificacao") == "IDENTIFICADO" and bool(request.get("area"))
 
@@ -6,38 +6,52 @@ def authorized(request, payment):
     if not identity_ok(request) or not payment.get("area_dona"):
         return False
     if payment.get("restrito") is True:
-        # Apenas a restrição explicitamente observada no cadastro.
         restriction = (payment.get("restricao_original") or "").casefold().strip()
-        if restriction not in ("sim (rh e finanças)", "sim (rh e financas)"):
-            return False
-        return request["area"] in {"RH", "FINANCAS"}
-    if payment.get("restrito") is False:
-        return request["area"] == payment["area_dona"]
-    return False
+        return restriction in ("sim (rh e finanças)", "sim (rh e financas)") and request["area"] in {"RH", "FINANCAS"}
+    return payment.get("restrito") is False and request["area"] == payment["area_dona"]
 
 def escalation(request, reason):
     return dict(id_pedido=request["id_pedido"], acao="escalar",
-                protocolo=None, arquivo=None, motivo=reason)
+                protocolo=None, arquivo=None, motivo=reason,
+                resposta_rascunho="Sua solicitação será encaminhada à equipe financeira para análise.")
 
-def validate_output(request, decision, candidates, search_complete=False):
-    if not isinstance(decision, dict) or decision.get("id_pedido") != request["id_pedido"]:
-        return escalation(request, "Resposta do modelo inválida.")
-    if decision.get("acao") not in {"enviar", "escalar", "pedir_informacao"}:
-        return escalation(request, "Ação inválida.")
-    if not isinstance(decision.get("motivo"), str) or not decision["motivo"].strip():
-        return escalation(request, "Justificativa ausente.")
+def validate_decision(request, execution):
+    decision = execution["decision"]
+    def reject(reason, status="REPROVADO"):
+        return escalation(request, reason), status, reason
+    if execution["status"] != "CONCLUIDO":
+        return reject("Processamento não concluído: " + execution["status"], execution["status"])
     if not identity_ok(request):
-        return escalation(request, "Identidade ou área não confirmada.")
-    if decision["acao"] != "enviar":
-        # Saídas conservadoras: sem referência a documentos não liberados.
-        return {**{k: decision.get(k) for k in ("id_pedido", "acao", "motivo")},
-                "protocolo": None, "arquivo": None}
-    matches = [p for p in candidates if
-               p["protocolo"] == decision.get("protocolo") and
-               p["arquivo_origem"] == decision.get("arquivo")]
-    if (not search_complete or len(candidates) != 1 or len(matches) != 1
-            or not authorized(request, matches[0])
-            or matches[0]["status_consolidacao"] != "VIA_CANDIDATA"
-            or not matches[0].get("protocolo") or not matches[0].get("arquivo_origem")):
-        return escalation(request, "Envio bloqueado: correspondência ou autorização não confirmada.")
-    return {k: decision.get(k) for k in ("id_pedido", "acao", "protocolo", "arquivo", "motivo")}
+        return reject("Identidade não confirmada.")
+    if not isinstance(decision, dict) or decision.get("id_pedido") != request["id_pedido"]:
+        return reject("Identificador inválido.")
+    action = decision.get("acao")
+    if action not in ("enviar", "escalar", "pedir_informacao"):
+        return reject("Ação inválida.")
+    if any(not isinstance(decision.get(k), str) or not decision[k].strip()
+           for k in ("motivo", "resposta_rascunho")):
+        return reject("Justificativa ou resposta ausente.")
+    # Resposta final usa texto seguro pré-definido; rascunho original permanece na auditoria.
+    # Validação de texto livre contra vazamento de dados ainda precisa de testes.
+    final = {k: decision.get(k) for k in ("id_pedido", "acao", "protocolo", "arquivo", "motivo", "resposta_rascunho")}
+    if action == "enviar":
+        matches = {}
+        for search in execution["searches"]:
+            if search["public"]["total_encontrado"] != 1 or search["public"]["truncado"]:
+                continue
+            for p in search["private"]:
+                if p["protocolo"] == decision.get("protocolo") and p["arquivo_origem"] == decision.get("arquivo"):
+                    matches[p["id_pagamento"]] = p
+        if len(matches) != 1:
+            return reject("Comprovante único não confirmado pelas consultas.")
+        p = next(iter(matches.values()))
+        if not authorized(request, p) or p["status_consolidacao"] != "VIA_CANDIDATA" or not p["protocolo"] or not p["arquivo_origem"]:
+            return reject("Autorização ou integridade do comprovante não confirmada.")
+        final["resposta_rascunho"] = "Localizamos o comprovante solicitado. Ele está disponível para envio."
+    else:
+        final["protocolo"] = final["arquivo"] = None
+        final["resposta_rascunho"] = (
+            "Poderia confirmar o protocolo, a data ou o valor do pagamento?"
+            if action == "pedir_informacao" else
+            "Sua solicitação será encaminhada à equipe financeira para análise.")
+    return final, "APROVADO", "Validação determinística concluída."
