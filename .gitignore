@@ -221,3 +221,30 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Dados do case OLX
+data/
+*.zip
+*.parquet
+*.duckdb
+
+# Credenciais
+.env
+
+# Resultados das execuções
+outputs/
+
+# Credenciais adicionais
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Bancos de dados locais
+*.duckdb.wal
+*.sqlite
+*.sqlite3
+
+# Arquivos temporários
+.DS_Store
+Thumbs.db
