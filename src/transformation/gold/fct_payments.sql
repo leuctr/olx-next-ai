@@ -1,6 +1,4 @@
--- Consolidação conservadora: não agrupa registros incompletos nem
--- pagamentos com protocolo igual e atributos financeiros divergentes.
--- Via de maior número é candidata, não autorização de envio.
+-- Uma linha por comprovante; grupos e vias são metadados, não filtros.
 WITH base AS (
     SELECT p.*,
            CASE WHEN protocolo IS NOT NULL
@@ -66,7 +64,10 @@ SELECT
     c.area_dona, c.restrito, c.restricao_original,
     p.forma_pagamento, p.via,
     p.tipo_origem, p.arquivo_origem, p.aba_origem, p.registro_origem,
-    p.quantidade_comprovantes,
+    p.quantidade_comprovantes, p.maior_via, p.ordem AS ordem_via,
+    p.protocolo_original, p.data_pagamento_original, p.valor_original,
+    p.favorecido_original, p.cnpj_original, p.centro_custo_original,
+    p.forma_pagamento_original, p.via_original, p.unidade_valor_original,
     coalesce(s.grupos_protocolo, 0) AS grupos_protocolo,
     CASE
         WHEN NOT p.chave_completa THEN 'CHAVE_INCOMPLETA'
@@ -79,4 +80,3 @@ FROM ranked p
 LEFT JOIN protocol_stats s ON p.protocolo = s.protocolo
 LEFT JOIN fornecedores f ON p.cnpj = f.cnpj
 LEFT JOIN centros c ON p.centro_custo = c.codigo
-WHERE p.ordem = 1
