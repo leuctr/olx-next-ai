@@ -68,7 +68,8 @@ olx-next-ai/
 │   ├── qualidade_dados.md
 │   ├── organizacao_repositorio.md
 │   ├── testes_automatizados.md
-│   └── registro_uso_ia.md
+│   ├── registro_uso_ia.md
+│   └── estimativa_custos.md
 ├── data/                     # local, não versionado
 │   ├── raw/base_candidato/
 │   ├── bronze/
@@ -259,7 +260,7 @@ Id_pedido,acao,Protocolo,Arquivo,Justificativa,resposta_rascunho
 
 O provedor registra tokens de entrada e saída, número de chamadas e duração das solicitações. Há intervalo mínimo de cinco segundos entre chamadas de uma instância do provedor, novas tentativas para falhas transitórias e checkpoints para retomada.
 
-A execução sequencial e as cotas da API são limitações para o processamento integral. O custo efetivo, a estimativa de produção e a estratégia de otimização serão consolidados após a avaliação V2. Os contadores locais não substituem o faturamento do provedor.
+A execução sequencial e as cotas da API são limitações para o processamento integral. A [estimativa de custos](docs/estimativa_custos.md) utiliza o consumo observado na avaliação inicial e será atualizada após a avaliação final. Os contadores locais não substituem o faturamento do provedor.
 
 ## 10. Documentação complementar
 
@@ -268,12 +269,13 @@ A execução sequencial e as cotas da API são limitações para o processamento
 - [Relatório de qualidade dos dados](docs/qualidade_dados.md)
 - [Testes automatizados](docs/testes_automatizados.md)
 - [Registro do uso de IA](docs/registro_uso_ia.md)
+- [Estimativa de custos da LLM](docs/estimativa_custos.md)
 
 ## 11. Escopo e próximos passos
 
 **Implementado:** ingestão multiformato, transformações SQL, catálogo analítico, agente com tool calling, controle de acesso, guardrails, checkpoints, auditoria e avaliação rotulada.
 
-**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, processamento final, estimativa de custos.
+**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, processamento final e atualização da estimativa de custos com a avaliação final.
 
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
