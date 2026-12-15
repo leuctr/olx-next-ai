@@ -40,6 +40,23 @@ Custo médio estimado: US$ 0,001947 por solicitação, ou US$ 1,95 por mil solic
 
 A estimativa utiliza o consumo da avaliação inicial (que empregou mais de um modelo) e aplica a tarifa do modelo padrão atual. Será atualizada com os indicadores da avaliação final. Não representa cobrança efetiva; tentativas anteriores descartadas em retomadas e eventuais diferenças de contabilização do provedor não estão integralmente refletidas na auditoria.
 
+## Cenário operacional proposto
+
+O candidato propõe executar o agente três vezes ao dia, às **09h, 13h30 e 16h**, processando 1.000 novas solicitações por execução, sem reprocessar pedidos concluídos.
+
+Premissas: 3.000 solicitações diárias, consumo médio observado de 2,81 chamadas por solicitação e tarifa de tokens descrita acima. Conversão pela PTAX de venda de 14/12/2026, de R$ 5,7686 por US$ 1 ([referência publicada em 15/12/2026](https://dinheirocorrente.com.br/dolar-hoje/)). Valores calculados antes do arredondamento, sem tributos ou encargos cambiais.
+
+| Período | Solicitações | Chamadas estimadas | Custo em USD | Custo em BRL |
+| --- | ---: | ---: | ---: | ---: |
+| Por execução | 1.000 | 2.806 | US$ 1,95 | R$ 11,23 |
+| Por dia | 3.000 | 8.418 | US$ 5,84 | R$ 33,70 |
+| Por semana (5 dias úteis) | 15.000 | 42.092 | US$ 29,21 | R$ 168,51 |
+| Por mês (22 dias úteis) | 66.000 | 185.204 | US$ 128,53 | R$ 741,45 |
+| Por semana (7 dias) | 21.000 | 58.929 | US$ 40,90 | R$ 235,92 |
+| Por mês (30 dias) | 90.000 | 252.551 | US$ 175,27 | R$ 1.011,07 |
+
+O cenário de referência considera dias úteis; os valores para operação diária também são apresentados para comparação. Trata-se de uma proposta de operação, não de um agendamento já implementado. Para cumprir os horários, será necessário dimensionar a capacidade de processamento e as cotas da API: a execução sequencial atual, com intervalo mínimo de cinco segundos entre chamadas, não comporta integralmente esses lotes nas janelas propostas.
+
 ## Controle de consumo
 
 O pipeline registra tokens de entrada, saída e total, além do número de chamadas por solicitação. Limita as rodadas de consulta, aplica intervalo mínimo entre chamadas e permite retomar avaliações a partir de checkpoints, evitando reprocessamento desnecessário.
