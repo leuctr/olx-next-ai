@@ -3,6 +3,9 @@ def identity_ok(request):
     return request.get("status_identificacao") == "IDENTIFICADO" and bool(request.get("area"))
 
 def authorized(request, payment):
+    # Centro de custo extraído de fragmento não é evidência confiável de autorização.
+    if payment.get("status_parsing") == "RECUPERACAO_PARCIAL":
+        return False
     if not identity_ok(request) or not payment.get("area_dona"):
         return False
     if payment.get("restrito") is True:
