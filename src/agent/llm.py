@@ -52,7 +52,7 @@ def gemini_provider(model=None):
         raise RuntimeError("Configure GEMINI_API_KEY_LLM no Codespaces.")
     client = genai.Client(api_key=key,
                           http_options=types.HttpOptions(api_version="v1beta", timeout=120000))
-    model = model or os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    model = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     history = []
     usage = {"tokens_input": 0, "tokens_output": 0, "tokens_total": 0, "chamadas_llm": 0}
     def provider(messages, tools):
