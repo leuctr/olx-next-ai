@@ -37,16 +37,29 @@ def validate_decision(request, execution):
     if action == "enviar":
         matches = {}
         for search in execution["searches"]:
-            if search["public"]["total_encontrado"] != 1 or search["public"]["truncado"]:
+            public, private = search["public"], search["private"]
+            if public["truncado"] or not private:
                 continue
-            for p in search["private"]:
+            if len({p["id_pagamento"] for p in private}) != 1:
+                continue
+            if any(not authorized(request, p) for p in private):
+                continue
+            for p in private:
                 if p["protocolo"] == decision.get("protocolo") and p["arquivo_origem"] == decision.get("arquivo"):
-                    matches[p["id_pagamento"]] = p
+                    key = (p["id_pagamento"], p.get("arquivo_origem"), p.get("aba_origem"), p.get("registro_origem"))
+                    matches[key] = p
         if len(matches) != 1:
-            return reject("Comprovante único não confirmado pelas consultas.")
+            return reject("Pagamento único e comprovante inequívoco não confirmados pelas consultas.")
         p = next(iter(matches.values()))
-        if not authorized(request, p) or p["status_consolidacao"] != "VIA_CANDIDATA" or not p["protocolo"] or not p["arquivo_origem"]:
-            return reject("Autorização ou integridade do comprovante não confirmada.")
+        if not authorized(request, p) or not p.get("protocolo") or not p.get("arquivo_origem"):
+            return reject("Autorização ou referência do comprovante não confirmada.")
+        # Campos opcionais ausentes não são motivo de bloqueio.
+        # Conflitos de protocolo e vias continuam impedindo envio automático.
+        if p["status_consolidacao"] in ("PROTOCOLO_AMBIGUO", "VIA_DESCONHECIDA", "EMPATE_VIA"):
+            return reject("Conflito entre pagamentos ou vias não resolvido.")
+        if p.get("quantidade_comprovantes", 1) > 1:
+            if p.get("via") is None or p.get("via") != p.get("maior_via"):
+                return reject("Via mais recente não confirmada.")
         final["resposta_rascunho"] = "Localizamos o comprovante solicitado. Ele está disponível para envio."
     else:
         final["protocolo"] = final["arquivo"] = None
