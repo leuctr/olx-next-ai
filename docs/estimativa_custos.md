@@ -57,6 +57,23 @@ Premissas: 3.000 solicitações diárias, consumo médio observado de 2,81 chama
 
 O cenário de referência considera dias úteis; os valores para operação diária também são apresentados para comparação. Trata-se de uma proposta de operação, não de um agendamento já implementado. Para cumprir os horários, será necessário dimensionar a capacidade de processamento e as cotas da API: a execução sequencial atual, com intervalo mínimo de cinco segundos entre chamadas, não comporta integralmente esses lotes nas janelas propostas.
 
+## Custo versus capacidade operacional
+
+No cenário de 66.000 solicitações mensais (22 dias úteis), o custo estimado da LLM é de **R$ 741,45 por mês**, equivalente a aproximadamente **R$ 0,011 por solicitação**.
+
+Considerando, como premissa ilustrativa, dois minutos de análise manual por solicitação:
+
+| Indicador | Projeção mensal |
+| --- | ---: |
+| Solicitações | 66.000 |
+| Tempo de análise manual potencial | 2.200 horas |
+| Capacidade equivalente (176 horas por profissional/mês) | 12,5 profissionais |
+| Custo estimado da LLM | R$ 741,45 |
+
+O volume de trabalho manual evitado depende da proporção de solicitações efetivamente resolvidas sem intervenção humana. Por exemplo, com 50% de resolução automática, o potencial seria de 1.100 horas mensais, antes de descontar eventuais atividades de revisão e acompanhamento.
+
+O cenário representa capacidade operacional potencial, não redução comprovada de quadro ou economia financeira realizada. O tempo manual de dois minutos é uma hipótese, não uma medição da operação.
+
 ## Controle de consumo
 
 O pipeline registra tokens de entrada, saída e total, além do número de chamadas por solicitação. Limita as rodadas de consulta, aplica intervalo mínimo entre chamadas e permite retomar avaliações a partir de checkpoints, evitando reprocessamento desnecessário.
