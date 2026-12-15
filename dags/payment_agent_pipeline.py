@@ -73,7 +73,7 @@ def evaluate(records, labels, out):
     print(pd.crosstab(df.acao_esperado, df.acao_final).to_string())
     return df
 
-def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None, resume=False):
+def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None, resume=False, output_dir=None):
     records = []
     with duckdb.connect(str(ROOT / "data/olx.duckdb"), read_only=True) as con:
         if labels is not None:
@@ -86,7 +86,7 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
                 requests.extend(found)
         else:
             requests = fetch_requests(con, limit, pedido)
-        out = ROOT / "outputs" / ("evaluation_v2" if labels is not None else "production")
+        out = Path(output_dir) if output_dir is not None else ROOT / "outputs" / ("evaluation_v2" if labels is not None else "production")
         total = len(requests)
         if resume and (out / "agent_audit.parquet").is_file():
             previous = pd.read_parquet(out / "agent_audit.parquet")
