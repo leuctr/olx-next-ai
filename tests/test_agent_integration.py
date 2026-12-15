@@ -67,7 +67,7 @@ class AgentIntegration(unittest.TestCase):
     def test_ambiguous_send_blocked(self):
         execution, final, status, tool = self.execute({"fornecedor":"Empresa Alfa"}, "enviar", "PG-123", "teste.xml")
         self.assertEqual(status, "REPROVADO")
-        self.assertEqual(final["acao"], "escalar")
+        self.assertEqual(final["acao"], "pedir_informacao")
 
 
     def test_folha_rh_financas(self):
@@ -141,6 +141,31 @@ class AgentIntegration(unittest.TestCase):
         self.assertEqual(tool["total_encontrado"], 1)
         self.assertEqual(status, "APROVADO")
         self.assertEqual(final["acao"], "enviar")
+
+    def test_protocolo_sem_pontuacao(self):
+        _, final, status, tool = self.execute(
+            {"protocolo": "pg123"}, "enviar", "PG123", "teste.xml")
+        self.assertEqual(tool["total_pagamentos"], 1)
+        self.assertEqual(status, "APROVADO")
+        self.assertEqual(final["protocolo"], "PG-123")
+
+    def test_vias_com_formatos_distintos(self):
+        self.add_second_via()
+        self.con.execute("UPDATE gold.fct_payments SET protocolo = 'PG123' WHERE arquivo_origem = 'segunda.xml'")
+        _, final, status, tool = self.execute(
+            {"protocolo": "PG-123"}, "enviar", "PG-123", "segunda.xml")
+        self.assertEqual(tool["total_encontrado"], 2)
+        self.assertEqual(tool["total_pagamentos"], 1)
+        self.assertEqual(status, "APROVADO")
+        self.assertEqual(final["arquivo"], "segunda.xml")
+
+    def test_ambiguidade_com_restricao_escala(self):
+        self.con.execute("UPDATE gold.fct_payments SET area_dona = 'TECH' WHERE id_pagamento = '2'")
+        _, final, status, tool = self.execute(
+            {"fornecedor": "Empresa Alfa"}, "enviar", "PG-123", "teste.xml")
+        self.assertTrue(tool["restricao_detectada"])
+        self.assertEqual(status, "REPROVADO")
+        self.assertEqual(final["acao"], "escalar")
 
 if __name__ == "__main__":
     unittest.main()
