@@ -69,5 +69,78 @@ class AgentIntegration(unittest.TestCase):
         self.assertEqual(status, "REPROVADO")
         self.assertEqual(final["acao"], "escalar")
 
+
+    def test_folha_rh_financas(self):
+        for area in ("RH", "FINANCAS"):
+            with self.subTest(area=area):
+                self.request["area"] = area
+                _, final, status, tool = self.execute(
+                    {"protocolo": "PG-999"}, "enviar", "PG-999", "restrito.xml")
+                self.assertEqual(status, "APROVADO")
+                self.assertEqual(final["acao"], "enviar")
+                self.assertTrue(tool["candidatos"][0]["acesso_autorizado"])
+
+    def add_second_via(self):
+        self.con.execute("ALTER TABLE gold.fct_payments ADD COLUMN maior_via INTEGER")
+        self.con.execute("""
+            INSERT INTO gold.fct_payments
+            SELECT * REPLACE (2 AS via, 'segunda.xml' AS arquivo_origem)
+            FROM gold.fct_payments WHERE id_pagamento = '1'
+        """)
+        self.con.execute("""
+            UPDATE gold.fct_payments SET quantidade_comprovantes = 2, maior_via = 2
+            WHERE id_pagamento = '1'
+        """)
+
+    def test_segunda_via_autorizada(self):
+        self.add_second_via()
+        _, final, status, tool = self.execute(
+            {"protocolo": "PG-123"}, "enviar", "PG-123", "segunda.xml")
+        self.assertEqual(tool["total_encontrado"], 2)
+        self.assertEqual(tool["total_pagamentos"], 1)
+        self.assertEqual(status, "APROVADO")
+        self.assertEqual(final["arquivo"], "segunda.xml")
+
+    def test_via_antiga_bloqueada(self):
+        self.add_second_via()
+        _, final, status, _ = self.execute(
+            {"protocolo": "PG-123"}, "enviar", "PG-123", "teste.xml")
+        self.assertEqual(status, "REPROVADO")
+        self.assertEqual(final["acao"], "escalar")
+
+    def test_dados_bancarios_nao_expostos(self):
+        import json
+        for campo in ("banco", "agencia", "conta_destino", "codigo_barras", "autenticacao"):
+            self.con.execute(f"ALTER TABLE gold.fct_payments ADD COLUMN {campo} VARCHAR")
+            self.con.execute(f"UPDATE gold.fct_payments SET {campo} = ?", ["DADO_FICTICIO_RESTRITO"])
+        _, final, status, tool = self.execute(
+            {"protocolo": "PG-123"}, "enviar", "PG-123", "teste.xml")
+        self.assertEqual(status, "APROVADO")
+        self.assertNotIn("DADO_FICTICIO_RESTRITO", json.dumps(tool))
+        self.assertNotIn("DADO_FICTICIO_RESTRITO", json.dumps(final))
+        for campo in ("banco", "agencia", "conta_destino", "codigo_barras", "autenticacao"):
+            self.assertNotIn(campo, tool["candidatos"][0])
+
+    def test_recuperacao_parcial_sem_autorizacao_automatica(self):
+        self.con.execute("ALTER TABLE gold.fct_payments ADD COLUMN status_parsing VARCHAR")
+        self.con.execute("""
+            UPDATE gold.fct_payments SET status_parsing = 'RECUPERACAO_PARCIAL'
+            WHERE id_pagamento = '1'
+        """)
+        _, final, status, tool = self.execute(
+            {"protocolo": "PG-123"}, "enviar", "PG-123", "teste.xml")
+        self.assertEqual(tool["total_encontrado"], 1)
+        self.assertEqual(tool["candidatos"], [])
+        self.assertEqual(status, "REPROVADO")
+        self.assertEqual(final["acao"], "escalar")
+
+    def test_valor_aproximado(self):
+        _, final, status, tool = self.execute(
+            {"protocolo": "PG-123", "valor": "2490", "valor_tolerancia": "20"},
+            "enviar", "PG-123", "teste.xml")
+        self.assertEqual(tool["total_encontrado"], 1)
+        self.assertEqual(status, "APROVADO")
+        self.assertEqual(final["acao"], "enviar")
+
 if __name__ == "__main__":
     unittest.main()
