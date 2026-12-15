@@ -12,10 +12,10 @@ def run_agent(con, request, provider=None, policy_text=None):
         return result
     def execute(filters):
         public, private = buscar_comprovantes(con, request, filters)
-        result["searches"].append({"public": public, "private": private})
+        result["searches"].append({"public": public, "private": private, "filters": filters})
         return public
     payload = {
-        "solicitacao": {k: request.get(k) for k in ("id_pedido", "texto", "assunto", "canal")},
+        "solicitacao": {k: request.get(k) for k in ("id_pedido", "texto", "assunto", "canal", "data_hora")},
         "solicitante": {"area": request["area"], "status": request["status_identificacao"]},
         "politica_atendimento": policy_text,
     }
