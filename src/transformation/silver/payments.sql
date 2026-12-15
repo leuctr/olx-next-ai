@@ -75,5 +75,14 @@ SELECT
     NULLIF(trim(codigo_barras), '') AS codigo_barras,
     NULLIF(trim(autenticacao), '') AS autenticacao,
     NULLIF(trim(descricao), '') AS descricao,
-    tipo_origem, arquivo_origem, aba_origem, registro_origem
+    tipo_origem, arquivo_origem, aba_origem, registro_origem,
+    CAST(protocolo AS VARCHAR) AS protocolo_original,
+    CAST(data_pagamento AS VARCHAR) AS data_pagamento_original,
+    CAST(valor AS VARCHAR) AS valor_original,
+    CAST(favorecido AS VARCHAR) AS favorecido_original,
+    CAST(cnpj AS VARCHAR) AS cnpj_original,
+    CAST(centro_custo AS VARCHAR) AS centro_custo_original,
+    CAST(forma_pagamento AS VARCHAR) AS forma_pagamento_original,
+    CAST(via AS VARCHAR) AS via_original,
+    unidade AS unidade_valor_original
 FROM parsed
