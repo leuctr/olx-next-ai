@@ -283,6 +283,37 @@ def parse_linha(linha, layout):
 # INGESTÃO
 # ==================================================
 
+
+def recuperar_parcial(linha, layout):
+    """Preserva apenas campos identificáveis; nunca adivinha limites ambíguos."""
+    registro = dict.fromkeys(CAMPOS)
+    if layout == "LARGURA_FIXA":
+        # Prefixo de data/valor/CNPJ: aproveitar somente quando a estrutura
+        # e as larguras do prefixo estiverem presentes e forem compatíveis.
+        if re.fullmatch(r"\d{8}", linha[:8]):
+            registro["data_pagamento"] = linha[:8]
+            if re.fullmatch(r"[+-]?\d{12,13}", linha[8:21]):
+                registro["valor"] = linha[8:21]
+                if re.fullmatch(r"\d{14}", linha[21:35]):
+                    registro["cnpj"] = linha[21:35]
+        # Se o sufixo estiver ausente, não presumir que a linha foi apenas
+        # truncada à direita. Nome e outros campos livres ficam indeterminados.
+    else:
+        delim = ";" if layout == "DELIMITADO_PONTO_VIRGULA" else "|"
+        partes = [p.strip() for p in linha.split(delim)]
+        for i in (0, 1, 2, 4, 6, 7):
+            candidatos = {p for p in partes if re.fullmatch(PADROES[i], p)}
+            if len(candidatos) == 1:
+                registro[CAMPOS[i]] = candidatos.pop()
+        # Via, nome e centro de custo exigem posição ou evidência inequívoca.
+    protocolos = set(re.findall(r"(?<![A-Z0-9])PAG-2026-\d{6}(?!\d)", linha))
+    centros = set(re.findall(r"CC-[A-Z]{2,4}-\d{2}(?!\d)", linha))
+    if len(protocolos) == 1:
+        registro["protocolo"] = protocolos.pop()
+    if len(centros) == 1:
+        registro["centro_custo"] = centros.pop()
+    return registro
+
 def ingest_txt():
     """Executa a ingestão completa dos comprovantes TXT."""
 
@@ -371,17 +402,14 @@ def ingest_txt():
                 "encoding_origem": encoding
             }
 
-            # Registros rejeitados
+            # Recuperação parcial: preservar a linha e a rastreabilidade.
 
             if registro is None:
 
-                rejeitados.append({
-                    **metadados,
-                    "motivo": status,
-                    "linha_original": linha
-                })
-
-                continue
+                registro = recuperar_parcial(linha, layout)
+                registro["motivo_recuperacao"] = status
+                registro["registro_original"] = linha
+                status = "RECUPERACAO_PARCIAL"
 
             # Registros extraídos
 
@@ -426,6 +454,9 @@ def ingest_txt():
     # ==================================================
 
     df_pagamentos = pd.DataFrame(pagamentos)
+    for campo in ("motivo_recuperacao", "registro_original"):
+        if campo not in df_pagamentos:
+            df_pagamentos[campo] = None
 
     df_rejeitados = pd.DataFrame(
         rejeitados,
