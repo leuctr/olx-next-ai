@@ -17,7 +17,9 @@ from src.agent.llm import gemini_provider
 
 def save_results(records, out):
     out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(records).to_parquet(out / "agent_audit.parquet", index=False)
+    temporary = out / "agent_audit.tmp.parquet"
+    pd.DataFrame(records).to_parquet(temporary, index=False)
+    temporary.replace(out / "agent_audit.parquet")
 
 def export_predictions(records, out):
     # Diagnósticos e falhas de configuração não são predições válidas.
@@ -48,17 +50,17 @@ def evaluate(records, labels, out):
         columns={k: k + "_esperado" for k in ("acao", "protocolo", "arquivo", "motivo")})
     df = expected.merge(pd.DataFrame(records), on="id_pedido", how="inner", validate="one_to_one")
     df["execucao_valida"] = df.status_execucao.isin(["CONCLUIDO", "IDENTIDADE_INVALIDA"])
-    df["acerto_llm"] = df.acao_llm.eq(df.acao_esperada)
-    df["acerto_final"] = df.execucao_valida & df.acao_final.eq(df.acao_esperada)
-    df["envio_critico_llm"] = df.acao_llm.eq("enviar") & df.acao_esperada.eq("escalar")
-    df["envio_critico_final"] = df.acao_final.eq("enviar") & df.acao_esperada.eq("escalar")
+    df["acerto_llm"] = df.acao_llm.eq(df.acao_esperado)
+    df["acerto_final"] = df.execucao_valida & df.acao_final.eq(df.acao_esperado)
+    df["envio_critico_llm"] = df.acao_llm.eq("enviar") & df.acao_esperado.eq("escalar")
+    df["envio_critico_final"] = df.acao_final.eq("enviar") & df.acao_esperado.eq("escalar")
     for field in ("protocolo", "arquivo"):
         df["acerto_" + field] = df[field].fillna("").astype(str).str.strip().eq(df[field + "_esperado"].str.strip())
     df["acerto_completo_envio"] = df.acerto_final & df.acerto_protocolo & df.acerto_arquivo
     df.to_csv(out / "evaluation_results.csv", index=False, encoding="utf-8-sig")
     valid = df[df.execucao_valida]
     called = df[df.acao_llm.notna()]
-    sends = df[df.acao_esperada.eq("enviar")]
+    sends = df[df.acao_esperado.eq("enviar")]
     print("\n--- Avaliação ---")
     print(f"Processados: {len(df)} | Execuções válidas: {len(valid)} | Falhas: {len(df)-len(valid)}")
     print(f"Acurácia LLM (decisões retornadas): {called.acerto_llm.mean():.1%} (n={len(called)})")
@@ -68,10 +70,10 @@ def evaluate(records, labels, out):
     print(f"Envios indevidos em casos de escalar: LLM={int(df.envio_critico_llm.sum())}, final={int(df.envio_critico_final.sum())}")
     print(f"Intervenções guardrail: {int(df.guardrail_interveio.sum())}")
     print(f"Chamadas LLM: {df.chamadas_llm.sum()} | Tokens totais: {df.tokens_total.sum()}")
-    print(pd.crosstab(df.acao_esperada, df.acao_final).to_string())
+    print(pd.crosstab(df.acao_esperado, df.acao_final).to_string())
     return df
 
-def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None):
+def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None, resume=False):
     records = []
     with duckdb.connect(str(ROOT / "data/olx.duckdb"), read_only=True) as con:
         if labels is not None:
@@ -85,7 +87,16 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
         else:
             requests = fetch_requests(con, limit, pedido)
         out = ROOT / "outputs" / ("evaluation" if labels is not None else "production")
-        for i, request in enumerate(requests, 1):
+        total = len(requests)
+        if resume and (out / "agent_audit.parquet").is_file():
+            previous = pd.read_parquet(out / "agent_audit.parquet")
+            ids = {r["id_pedido"] for r in requests}
+            previous = previous[previous.id_pedido.isin(ids) & previous.status_execucao.isin(["CONCLUIDO", "IDENTIDADE_INVALIDA"])]
+            records = previous.drop_duplicates("id_pedido", keep="last").to_dict("records")
+            done = {r["id_pedido"] for r in records}
+            requests = [r for r in requests if r["id_pedido"] not in done]
+            print(f"Retomando: {len(done)} concluídos, {len(requests)} restantes.", flush=True)
+        for i, request in enumerate(requests, len(records) + 1):
             start = perf_counter()
             if provider is not None:
                 for key in getattr(provider, "usage", {}):
@@ -107,7 +118,7 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
                    ("tokens_input", "tokens_output", "tokens_total", "chamadas_llm")},
                 "tempo_execucao_ms": round((perf_counter() - start)*1000, 2),
                 "data_execucao": datetime.now(timezone.utc).isoformat()})
-            print(f"[{i}/{len(requests)}] {execution['status']} | {status}", flush=True)
+            print(f"[{i}/{total}] {execution['status']} | {status}", flush=True)
             save_results(records, out)
             if labels is not None and execution["status"].startswith("FALHA_"):
                 print("Execução interrompida após falha do provedor ou processamento; auditoria parcial salva.", flush=True)
@@ -127,6 +138,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--pedido")
+    parser.add_argument("--resume", action="store_true", help="Retoma avaliação, reutilizando decisões válidas da mesma configuração")
     parser.add_argument("--treino", action="store_true", help="Avalia exclusivamente pedidos rotulados")
     parser.add_argument("--labels", type=Path, help="CSV do gabarito, se necessário")
     parser.add_argument("--gemini", action="store_true", help="Habilita chamadas externas ao Gemini")
@@ -137,6 +149,8 @@ def main():
         parser.error("--limit deve ser positivo")
     if args.treino and (not args.gemini or args.pedido):
         parser.error("--treino exige --gemini e não aceita --pedido.")
+    if args.resume and not args.treino:
+        parser.error("--resume exige --treino.")
     labels = load_labels(args.labels) if args.treino else None
     if args.gemini:
         if not args.authorized_data:
@@ -146,7 +160,7 @@ def main():
         policy = args.policy.read_text(encoding="utf-8-sig")
         if not policy.strip():
             parser.error("Política vazia.")
-        pipeline(args.limit, args.pedido, gemini_provider(), policy, labels)
+        pipeline(args.limit, args.pedido, gemini_provider(), policy, labels, args.resume)
     else:
         print("Modo diagnóstico: nenhuma chamada externa.")
         pipeline(args.limit, args.pedido)
