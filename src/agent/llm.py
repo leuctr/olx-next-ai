@@ -39,3 +39,42 @@ def run_llm(payload, tool, execute, provider):
         messages.append({"role": "tool", "tool_call_id": call["id"],
                          "content": json.dumps(result, default=str, ensure_ascii=False)})
     raise RuntimeError("Decisão não concluída")
+
+def gemini_provider(model=None):
+    """Cria um provedor por solicitação, preservando o histórico nativo do Gemini."""
+    import os
+    from google import genai
+    from google.genai import types
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
+                          http_options=types.HttpOptions(api_version="v1beta"))
+    model = model or os.getenv("GEMINI_MODEL", "gemini-flash-latest")
+    history = []
+    def provider(messages, tools):
+        if len(messages) == 1:
+            history.clear()
+            history.append(types.Content(role="user", parts=[
+                types.Part.from_text(text="Analise a solicitação fornecida nas instruções.")]))
+        else:
+            last = messages[-1]
+            history.append(types.Content(role="user", parts=[
+                types.Part.from_function_response(name="buscar_comprovantes",
+                    response=json.loads(last["content"]))]))
+        declarations = [types.Tool(function_declarations=[
+            types.FunctionDeclaration(name=t["name"], description=t["description"],
+                                      parameters_json_schema=t["parameters"]) for t in tools])] if tools else []
+        response = client.models.generate_content(
+            model=model, contents=history,
+            config=types.GenerateContentConfig(
+                system_instruction=messages[0]["content"], tools=declarations,
+                automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)))
+        content = response.candidates[0].content
+        history.append(content)
+        calls = response.function_calls or []
+        if calls:
+            return {"tool_calls": [{"id": c.id or str(i), "name": c.name,
+                                    "arguments": dict(c.args or {})} for i,c in enumerate(calls)]}
+        raw = (response.text or "").strip()
+        if raw.startswith("```"):
+            raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
+        return {"decision": json.loads(raw)}
+    return provider
