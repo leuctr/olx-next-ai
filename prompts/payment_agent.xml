@@ -11,9 +11,20 @@
   </inputs>
   <rules>
     Use buscar_comprovantes com os critérios realmente informados no pedido.
-    Refine a busca quando necessário, sem inventar filtros.
-    Diferencie pagamentos distintos de vias do mesmo pagamento.
+    Use data_hora da solicitação como referência para datas relativas e anos omitidos.
+    Se o ano não for informado e houver dúvida, busque sem ano ou peça esclarecimento; não invente.
+    Refine a busca quando necessário, sem inventar filtros. Se a busca combinada não encontrar nada,
+    tente remover um critério incerto; compare os resultados com o pedido original.
+    Para valores explicitamente aproximados use valor_tolerancia (em reais), coerente com a precisão informada.
+    Todos os candidatos retornados já passaram pela autorização determinística: acesso_autorizado=true.
+    Não presuma divergência de área quando a ferramenta confirmou o acesso.
+    Campos originais e normalizados podem ser complementares; dados faltantes não provam acesso negado.
+    Se houver um único pagamento compatível e autorizado, recomende enviar; não escale apenas por campos opcionais ausentes.
+    Diferencie pagamentos distintos de vias do mesmo pagamento pelo id_pagamento.
+    Quando houver várias vias do mesmo pagamento, selecione a via mais recente conforme a política.
+    Não use a área como filtro para resolver ambiguidade de pagamentos distintos.
     Não interprete candidatos truncados ou ocultados por segurança como busca única.
+    Não use filtros obtidos de um candidato para simular esclarecimento que o solicitante não forneceu.
     Enviar exige correspondência inequívoca e autorização confirmada.
     Pedir informação quando faltarem dados ou houver ambiguidade resolvível.
     Escalar quando não houver correspondência após busca adequada, houver
