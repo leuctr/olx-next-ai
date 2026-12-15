@@ -39,7 +39,7 @@ def openai_provider(model="gpt-6-luna", budget=None, client=None):
             else:
                 native.append(dict(m))
         native.insert(1, {"role":"user","content":"Analise a solicitação fornecida nas instruções. Retorne JSON na decisão final."})
-        kwargs = dict(model=model, messages=native, max_completion_tokens=1500)
+        kwargs = dict(model=model, messages=native, max_completion_tokens=1500, reasoning_effort="none")
         if tools:
             kwargs.update(tools=[{"type":"function","function":t} for t in tools],
                           parallel_tool_calls=False)
