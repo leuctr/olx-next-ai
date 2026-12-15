@@ -96,6 +96,7 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
             done = {r["id_pedido"] for r in records}
             requests = [r for r in requests if r["id_pedido"] not in done]
             print(f"Retomando: {len(done)} concluídos, {len(requests)} restantes.", flush=True)
+        consecutive_failures = 0
         for i, request in enumerate(requests, len(records) + 1):
             start = perf_counter()
             if provider is not None:
@@ -112,17 +113,27 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
                 "guardrail_motivo": reason,
                 "guardrail_interveio": status == "REPROVADO",
                 "status_execucao": execution["status"],
+                "error_http": execution.get("error_http"),
                 "llm_executado": execution["status"] == "CONCLUIDO" or execution["status"].startswith("FALHA_"),
                 "consultas": len(execution["searches"]),
                 **{k: getattr(provider, "usage", {}).get(k, 0) for k in
                    ("tokens_input", "tokens_output", "tokens_total", "chamadas_llm")},
                 "tempo_execucao_ms": round((perf_counter() - start)*1000, 2),
                 "data_execucao": datetime.now(timezone.utc).isoformat()})
-            print(f"[{i}/{total}] {execution['status']} | {status}", flush=True)
+            code = execution.get("error_http")
+            detail = f" | HTTP {code}" if code is not None else ""
+            print(f"[{i}/{total}] {execution['status']} | {status}{detail}", flush=True)
             save_results(records, out)
-            if labels is not None and execution["status"].startswith("FALHA_"):
-                print("Execução interrompida após falha do provedor ou processamento; auditoria parcial salva.", flush=True)
-                break
+            if execution["status"].startswith("FALHA_"):
+                consecutive_failures += 1
+                # Credencial, permissão, modelo indisponível ou cota esgotada:
+                # parar para evitar repetir falhas que afetam todo o lote.
+                if code in (401, 403, 404, 429) or consecutive_failures >= 3:
+                    print("Execução interrompida: falha global da API ou três falhas consecutivas. Auditoria salva.", flush=True)
+                    break
+                print("Falha registrada; seguindo para o próximo pedido.", flush=True)
+            else:
+                consecutive_failures = 0
     if not records:
         print("Nenhuma solicitação encontrada.")
         return records
