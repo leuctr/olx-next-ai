@@ -45,13 +45,19 @@ def gemini_provider(model=None):
     import os
     from google import genai
     from google.genai import types
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"],
-                          http_options=types.HttpOptions(api_version="v1beta"))
+    key = os.getenv("GEMINI_API_KEY_LLM") or os.getenv("GEMINI_API_KEY")
+    if not key:
+        raise RuntimeError("Configure GEMINI_API_KEY_LLM no Codespaces.")
+    client = genai.Client(api_key=key,
+                          http_options=types.HttpOptions(api_version="v1beta", timeout=120000))
     model = model or os.getenv("GEMINI_MODEL", "gemini-flash-latest")
     history = []
+    usage = {"tokens_input": 0, "tokens_output": 0, "tokens_total": 0, "chamadas_llm": 0}
     def provider(messages, tools):
         if len(messages) == 1:
             history.clear()
+            for k in usage:
+                usage[k] = 0
             history.append(types.Content(role="user", parts=[
                 types.Part.from_text(text="Analise a solicitação fornecida nas instruções.")]))
         else:
@@ -62,11 +68,17 @@ def gemini_provider(model=None):
         declarations = [types.Tool(function_declarations=[
             types.FunctionDeclaration(name=t["name"], description=t["description"],
                                       parameters_json_schema=t["parameters"]) for t in tools])] if tools else []
+        usage["chamadas_llm"] += 1
         response = client.models.generate_content(
             model=model, contents=history,
             config=types.GenerateContentConfig(
                 system_instruction=messages[0]["content"], tools=declarations,
                 automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)))
+        metadata = response.usage_metadata
+        if metadata:
+            usage["tokens_input"] += metadata.prompt_token_count or 0
+            usage["tokens_output"] += (metadata.candidates_token_count or 0) + (getattr(metadata, "thoughts_token_count", None) or 0)
+            usage["tokens_total"] += metadata.total_token_count or 0
         content = response.candidates[0].content
         history.append(content)
         calls = response.function_calls or []
@@ -77,4 +89,5 @@ def gemini_provider(model=None):
         if raw.startswith("```"):
             raw = raw.split("\n", 1)[1].rsplit("```", 1)[0].strip()
         return {"decision": json.loads(raw)}
+    provider.usage = usage
     return provider
