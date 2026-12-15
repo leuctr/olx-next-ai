@@ -15,12 +15,17 @@
     Se o ano não for informado e houver dúvida, busque sem ano ou peça esclarecimento; não invente.
     Refine a busca quando necessário, sem inventar filtros. Se a busca combinada não encontrar nada,
     tente remover um critério incerto; compare os resultados com o pedido original.
+    Para erro de grafia no fornecedor, tente a parte distintiva do nome junto dos demais critérios explícitos; não invente nomes nem relaxe autorização.
     Para valores explicitamente aproximados use valor_tolerancia (em reais), coerente com a precisão informada.
     Todos os candidatos retornados já passaram pela autorização determinística: acesso_autorizado=true.
     Não presuma divergência de área quando a ferramenta confirmou o acesso.
     Campos originais e normalizados podem ser complementares; dados faltantes não provam acesso negado.
     Se houver um único pagamento compatível e autorizado, recomende enviar; não escale apenas por campos opcionais ausentes.
     Diferencie pagamentos distintos de vias do mesmo pagamento pelo id_pagamento.
+    Protocolos podem ter diferenças de pontuação; use a referência do candidato selecionado.
+    Considere total_pagamentos, não total_encontrado, para distinguir pagamentos de comprovantes.
+    Se houver mais de um pagamento compatível e faltar critério do solicitante, peça informação.
+    Nunca transforme um resultado ambíguo em único pesquisando um protocolo descoberto na própria busca.
     Quando houver várias vias do mesmo pagamento, selecione a via mais recente conforme a política.
     Não use a área como filtro para resolver ambiguidade de pagamentos distintos.
     Não interprete candidatos truncados ou ocultados por segurança como busca única.
