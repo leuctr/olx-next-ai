@@ -64,7 +64,8 @@ olx-next-ai/
 │   └── 11_avaliacao_agente.ipynb
 ├── tests/
 ├── docs/
-│   └── decisoes_arquitetura.md
+│   ├── decisoes_arquitetura.md
+│   └── qualidade_dados.md
 ├── data/                     # local, não versionado
 │   ├── raw/base_candidato/
 │   ├── bronze/
@@ -260,12 +261,13 @@ A execução sequencial e as cotas da API são limitações para o processamento
 ## 10. Documentação complementar
 
 - [Decisões de arquitetura (ADRs)](docs/decisoes_arquitetura.md)
+- [Relatório de qualidade dos dados](docs/qualidade_dados.md)
 
 ## 11. Escopo e próximos passos
 
 **Implementado:** ingestão multiformato, transformações SQL, catálogo analítico, agente com tool calling, controle de acesso, guardrails, checkpoints, auditoria e avaliação rotulada.
 
-**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, ampliação dos testes, processamento final, relatório de qualidade, registro do uso de IA e estimativa de custos.
+**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, ampliação dos testes, processamento final, registro do uso de IA e estimativa de custos.
 
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
