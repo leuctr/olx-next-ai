@@ -79,10 +79,11 @@ def gemini_provider(model=None):
                 response = client.models.generate_content(model=model, contents=history, config=config)
                 break
             except errors.APIError as exc:
-                if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
+                code = getattr(exc, "code", None)
+                if code not in (429, 500, 502, 503, 504) or attempt == 3:
                     raise
-                delay = 2 ** (attempt + 1)
-                print(f"Gemini: falha temporária; nova tentativa em {delay}s.", flush=True)
+                delay = (30 if code == 429 else 2) * 2 ** attempt
+                print(f"Gemini HTTP {code}: nova tentativa em {delay}s.", flush=True)
                 time.sleep(delay)
         metadata = response.usage_metadata
         if metadata:
