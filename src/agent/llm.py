@@ -43,7 +43,9 @@ def run_llm(payload, tool, execute, provider):
 def gemini_provider(model=None):
     """Cria um provedor por solicitação, preservando o histórico nativo do Gemini."""
     import os
+    import time
     from google import genai
+    from google.genai import errors
     from google.genai import types
     key = os.getenv("GEMINI_API_KEY_LLM") or os.getenv("GEMINI_API_KEY")
     if not key:
@@ -68,12 +70,20 @@ def gemini_provider(model=None):
         declarations = [types.Tool(function_declarations=[
             types.FunctionDeclaration(name=t["name"], description=t["description"],
                                       parameters_json_schema=t["parameters"]) for t in tools])] if tools else []
-        usage["chamadas_llm"] += 1
-        response = client.models.generate_content(
-            model=model, contents=history,
-            config=types.GenerateContentConfig(
-                system_instruction=messages[0]["content"], tools=declarations,
-                automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)))
+        config = types.GenerateContentConfig(
+            system_instruction=messages[0]["content"], tools=declarations,
+            automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
+        for attempt in range(4):
+            usage["chamadas_llm"] += 1
+            try:
+                response = client.models.generate_content(model=model, contents=history, config=config)
+                break
+            except errors.APIError as exc:
+                if getattr(exc, "code", None) not in (500, 502, 503, 504) or attempt == 3:
+                    raise
+                delay = 2 ** (attempt + 1)
+                print(f"Gemini: falha temporária; nova tentativa em {delay}s.", flush=True)
+                time.sleep(delay)
         metadata = response.usage_metadata
         if metadata:
             usage["tokens_input"] += metadata.prompt_token_count or 0
