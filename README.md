@@ -280,3 +280,7 @@ A execução sequencial e as cotas da API são limitações para o processamento
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
 Antes de publicar o repositório, revisar todos os arquivos rastreados, outputs de notebooks e histórico de commits para evitar a exposição de dados e credenciais.
+
+### Avaliação final da V3
+
+A avaliação dos 200 pedidos rotulados com GPT-6 Luna atingiu **91,5% de acurácia da ação final (183/200)**, sem falhas de execução. Consulte o [relatório de avaliação](docs/avaliacao_acuracia.md) para a matriz de confusão, métricas de envio e consumo de tokens. A avaliação não inclui os 7.800 pedidos sem gabarito.
