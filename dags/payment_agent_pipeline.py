@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT))
 from src.agent.retrieval import fetch_requests
 from src.agent.agent import run_agent
 from src.agent.guardrails import validate_decision
+from src.agent.llm import gemini_provider
 
 def save_results(records, out):
     out.mkdir(parents=True, exist_ok=True)
@@ -34,6 +35,9 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None):
         requests = fetch_requests(con, limit, pedido)
         for request in requests:
             start = perf_counter()
+            if provider is not None:
+                for key in getattr(provider, "usage", {}):
+                    provider.usage[key] = 0
             execution = run_agent(con, request, provider, policy_text)
             final, status, reason = validate_decision(request, execution)
             original = execution["decision"] or {}
@@ -47,6 +51,8 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None):
                 "status_execucao": execution["status"],
                 "llm_executado": execution["status"] == "CONCLUIDO" or execution["status"].startswith("FALHA_"),
                 "consultas": len(execution["searches"]),
+                **{k: getattr(provider, "usage", {}).get(k, 0) for k in
+                   ("tokens_input", "tokens_output", "tokens_total", "chamadas_llm")},
                 "tempo_execucao_ms": round((perf_counter() - start)*1000, 2),
                 "data_execucao": datetime.now(timezone.utc).isoformat()})
     if not records:
@@ -62,11 +68,24 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--pedido")
+    parser.add_argument("--gemini", action="store_true", help="Habilita chamadas externas ao Gemini")
+    parser.add_argument("--authorized-data", action="store_true", help="Confirma autorização para transmitir os dados ao provedor")
+    parser.add_argument("--policy", type=Path, default=ROOT / "data/raw/base_candidato/politica_atendimento.md")
     args = parser.parse_args()
     if args.limit < 1:
         parser.error("--limit deve ser positivo")
-    print("Modo diagnóstico: provedor LLM não configurado.")
-    pipeline(args.limit, args.pedido)
+    if args.gemini:
+        if not args.authorized_data:
+            parser.error("Confirme primeiro a autorização de uso dos dados com o provedor.")
+        if not args.policy.is_file():
+            parser.error("Arquivo de política oficial não encontrado; informe --policy.")
+        policy = args.policy.read_text(encoding="utf-8-sig")
+        if not policy.strip():
+            parser.error("Política vazia.")
+        pipeline(args.limit, args.pedido, gemini_provider(), policy)
+    else:
+        print("Modo diagnóstico: nenhuma chamada externa.")
+        pipeline(args.limit, args.pedido)
 
 if __name__ == "__main__":
     main()
