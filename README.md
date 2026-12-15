@@ -65,7 +65,8 @@ olx-next-ai/
 ├── tests/
 ├── docs/
 │   ├── decisoes_arquitetura.md
-│   └── qualidade_dados.md
+│   ├── qualidade_dados.md
+│   └── organizacao_repositorio.md
 ├── data/                     # local, não versionado
 │   ├── raw/base_candidato/
 │   ├── bronze/
@@ -260,6 +261,7 @@ A execução sequencial e as cotas da API são limitações para o processamento
 
 ## 10. Documentação complementar
 
+- [Organização do repositório e camadas de dados](docs/organizacao_repositorio.md)
 - [Decisões de arquitetura (ADRs)](docs/decisoes_arquitetura.md)
 - [Relatório de qualidade dos dados](docs/qualidade_dados.md)
 
