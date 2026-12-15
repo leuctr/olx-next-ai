@@ -25,4 +25,6 @@ def run_agent(con, request, provider=None, policy_text=None):
     except Exception as exc:
         # Não registrar detalhes de exceções que possam conter dados pessoais.
         result["status"] = "FALHA_" + type(exc).__name__
+        code = getattr(exc, "code", None)
+        result["error_http"] = code if isinstance(code, int) else None
     return result
