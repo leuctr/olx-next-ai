@@ -66,7 +66,8 @@ olx-next-ai/
 ├── docs/
 │   ├── decisoes_arquitetura.md
 │   ├── qualidade_dados.md
-│   └── organizacao_repositorio.md
+│   ├── organizacao_repositorio.md
+│   └── testes_automatizados.md
 ├── data/                     # local, não versionado
 │   ├── raw/base_candidato/
 │   ├── bronze/
@@ -137,7 +138,7 @@ python src/transformation/run_models.py gold
 python -m unittest discover -s tests -v
 ```
 
-Os testes de integração do agente utilizam DuckDB em memória e respostas simuladas do modelo. Não exigem credenciais nem consomem tokens. Cobrem casos de autorização, restrição de acesso e ambiguidade; a cobertura de ingestão e demais cenários ainda deve ser ampliada.
+Os testes de integração do agente utilizam DuckDB em memória e respostas simuladas do modelo. Não exigem credenciais nem consomem tokens. Cobrem autorização, ambiguidade, seleção de vias, proteção de dados bancários, busca por valores aproximados e recuperação parcial de TXT e XML. Na execução local de 15/12/2026, os 13 testes passaram em 1,060 segundo. Consulte o [relatório de testes automatizados](docs/testes_automatizados.md).
 
 ### 4.5 Configuração da API
 
@@ -264,12 +265,13 @@ A execução sequencial e as cotas da API são limitações para o processamento
 - [Organização do repositório e camadas de dados](docs/organizacao_repositorio.md)
 - [Decisões de arquitetura (ADRs)](docs/decisoes_arquitetura.md)
 - [Relatório de qualidade dos dados](docs/qualidade_dados.md)
+- [Testes automatizados](docs/testes_automatizados.md)
 
 ## 11. Escopo e próximos passos
 
 **Implementado:** ingestão multiformato, transformações SQL, catálogo analítico, agente com tool calling, controle de acesso, guardrails, checkpoints, auditoria e avaliação rotulada.
 
-**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, ampliação dos testes, processamento final, registro do uso de IA e estimativa de custos.
+**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, processamento final, registro do uso de IA e estimativa de custos.
 
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
