@@ -86,7 +86,7 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
                 requests.extend(found)
         else:
             requests = fetch_requests(con, limit, pedido)
-        out = ROOT / "outputs" / ("evaluation" if labels is not None else "production")
+        out = ROOT / "outputs" / ("evaluation_v2" if labels is not None else "production")
         total = len(requests)
         if resume and (out / "agent_audit.parquet").is_file():
             previous = pd.read_parquet(out / "agent_audit.parquet")
@@ -116,6 +116,7 @@ def pipeline(limit=10, pedido=None, provider=None, policy_text=None, labels=None
                 "error_http": execution.get("error_http"),
                 "llm_executado": execution["status"] == "CONCLUIDO" or execution["status"].startswith("FALHA_"),
                 "consultas": len(execution["searches"]),
+                "consultas_json": json.dumps([{"filtros": x.get("filters"), "resultado": x["public"]} for x in execution["searches"]], ensure_ascii=False, default=str),
                 **{k: getattr(provider, "usage", {}).get(k, 0) for k in
                    ("tokens_input", "tokens_output", "tokens_total", "chamadas_llm")},
                 "tempo_execucao_ms": round((perf_counter() - start)*1000, 2),
