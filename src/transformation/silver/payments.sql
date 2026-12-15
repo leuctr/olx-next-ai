@@ -5,21 +5,23 @@ WITH xml AS (
            conta_destino, codigo_barras, autenticacao, descricao,
            'XML' AS tipo_origem, arquivo_origem, NULL::VARCHAR AS aba_origem,
            registro_origem, 'REAIS' AS unidade, NULL::VARCHAR AS tipo_data,
-           NULL::VARCHAR AS tipo_valor, NULL::VARCHAR AS epoch
+           NULL::VARCHAR AS tipo_valor, NULL::VARCHAR AS epoch,
+           status_parsing, CAST(motivo_recuperacao AS VARCHAR) AS motivo_recuperacao
     FROM bronze.payments_xml
 ), txt AS (
     SELECT protocolo, data_pagamento, valor, favorecido, cnpj, centro_custo,
            forma_pagamento, CAST(via AS VARCHAR), NULL, NULL,
            conta_destino, NULL, NULL, NULL,
            'TXT', arquivo_origem, NULL, registro_origem,
-           unidade_valor_origem, NULL, NULL, NULL
+           unidade_valor_origem, NULL, NULL, NULL,
+           status_parsing, CAST(motivo_recuperacao AS VARCHAR)
     FROM bronze.payments_txt
 ), excel AS (
     SELECT protocolo, data_pagamento, valor, favorecido, cnpj, centro_custo,
            forma_pagamento, CAST(via AS VARCHAR), NULL, NULL,
            conta_destino, NULL, NULL, NULL,
            'EXCEL', arquivo_origem, aba_origem, registro_origem,
-           'REAIS', tipo_data_origem, tipo_valor_origem, CAST(epoch_excel AS VARCHAR)
+           'REAIS', tipo_data_origem, tipo_valor_origem, CAST(epoch_excel AS VARCHAR), status_parsing, NULL::VARCHAR
     FROM bronze.payments_excel
 ), unified AS (
     SELECT * FROM xml UNION ALL SELECT * FROM txt UNION ALL SELECT * FROM excel
@@ -84,5 +86,5 @@ SELECT
     CAST(centro_custo AS VARCHAR) AS centro_custo_original,
     CAST(forma_pagamento AS VARCHAR) AS forma_pagamento_original,
     CAST(via AS VARCHAR) AS via_original,
-    unidade AS unidade_valor_original
+    unidade AS unidade_valor_original, status_parsing, motivo_recuperacao
 FROM parsed
