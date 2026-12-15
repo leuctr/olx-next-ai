@@ -130,6 +130,43 @@ def extrair_registro(
     return registro
 
 
+
+def recuperar_parcial_xml(fragmento, arquivo, posicao, motivo):
+    """Recupera campos fechados/atributos completos sem reparar conteúdo por inferência."""
+    import html
+    texto = fragmento.decode("utf-8", errors="replace")
+    registro = dict.fromkeys(("protocolo", "data_pagamento", "valor", "forma_pagamento",
+        "favorecido", "cnpj", "centro_custo", "banco", "agencia", "conta_destino",
+        "codigo_barras", "descricao", "autenticacao", "via", "segunda_via_raw"))
+    def unico(valores):
+        valores = {html.unescape(v.strip()) for v in valores if v.strip() and "\ufffd" not in v}
+        return valores.pop() if len(valores) == 1 else None
+    def tag(nome):
+        return unico(re.findall(r"<" + nome + r"(?:\s[^<>]*)?>([^<>]*)</" + nome + r"\s*>", texto))
+    def atributo(abertura, nome):
+        return unico([m[1] for m in re.findall(r"(?<![\w:-])" + nome + r"\s*=\s*(['\"])(.*?)\1", abertura)])
+    abertura = re.match(r"<(pagamento|Registro)(?=[\s>])[^<>]*>", texto)
+    layout = "v2" if texto.startswith("<Registro") else "v1"
+    if layout == "v2":
+        if abertura:
+            for campo, attr in (("protocolo","protocolo"),("data_pagamento","data"),("valor","vlr"),("forma_pagamento","forma"),("via","via")):
+                registro[campo] = atributo(abertura.group(), attr)
+        registro["favorecido"] = tag("Fav")
+        registro["centro_custo"] = tag("CC")
+        fav = re.findall(r"<Fav(?=[\s>])[^<>]*>", texto)
+        if len(fav) == 1:
+            registro["cnpj"] = atributo(fav[0], "cnpj")
+    else:
+        for campo, nome in (("protocolo","protocolo"),("data_pagamento","dataPagamento"),("valor","valor"),("forma_pagamento","tipo"),("favorecido","nome"),("cnpj","cnpj"),("centro_custo","centroCusto")):
+            registro[campo] = tag(nome)
+        if re.search(r"<segundaVia(?=[\s>/])", texto):
+            registro["via"] = "2"
+    registro.update(arquivo_origem=arquivo.name, registro_origem=posicao,
+        layout_origem=layout, status_parsing="RECUPERACAO_PARCIAL",
+        motivo_recuperacao=motivo, registro_original=texto,
+        data_ingestao=datetime.now(timezone.utc).isoformat())
+    return registro
+
 def recuperar_arquivo(arquivo):
     """Recupera registros individuais de XMLs malformados."""
 
@@ -161,10 +198,9 @@ def recuperar_arquivo(arquivo):
         }
 
         if registro is None:
-            rejeitados.append({
-                **rejeicao,
-                "motivo": "REGISTRO_INCOMPLETO"
-            })
+            registros.append(recuperar_parcial_xml(
+                fragmento, arquivo, i + 1, "REGISTRO_INCOMPLETO"
+            ))
             continue
 
         xml_original = registro.group()
@@ -188,10 +224,9 @@ def recuperar_arquivo(arquivo):
 
             except ET.ParseError as erro:
 
-                rejeitados.append({
-                    **rejeicao,
-                    "motivo": str(erro)
-                })
+                registros.append(recuperar_parcial_xml(
+                    fragmento, arquivo, i + 1, str(erro)
+                ))
 
                 continue
 
@@ -277,6 +312,9 @@ def ingest_xml():
         })
 
     df_pagamentos = pd.DataFrame(pagamentos)
+    for campo in ("motivo_recuperacao", "registro_original"):
+        if campo not in df_pagamentos:
+            df_pagamentos[campo] = None
 
     df_rejeitados = pd.DataFrame(
         rejeitados,
