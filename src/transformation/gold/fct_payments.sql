@@ -1,7 +1,8 @@
 -- Uma linha por comprovante; grupos e vias são metadados, não filtros.
 WITH base AS (
     SELECT p.*,
-           CASE WHEN status_parsing <> 'RECUPERACAO_PARCIAL' AND protocolo IS NOT NULL
+           nullif(regexp_replace(upper(protocolo), '[^A-Z0-9]', '', 'g'), '') AS protocolo_normalizado,
+           CASE WHEN status_parsing <> 'RECUPERACAO_PARCIAL' AND nullif(regexp_replace(upper(protocolo), '[^A-Z0-9]', '', 'g'), '') IS NOT NULL
                   AND data_pagamento IS NOT NULL
                   AND valor IS NOT NULL
                   AND cnpj IS NOT NULL
@@ -13,7 +14,7 @@ WITH base AS (
     SELECT *,
         CASE WHEN chave_completa THEN
             sha256(to_json(struct_pack(
-                protocolo := protocolo, data_pagamento := data_pagamento,
+                protocolo := protocolo_normalizado, data_pagamento := data_pagamento,
                 valor := valor, cnpj := cnpj, centro_custo := centro_custo,
                 forma_pagamento := forma_pagamento
             )))
@@ -23,10 +24,10 @@ WITH base AS (
             ))) END AS id_pagamento
     FROM base
 ), protocol_stats AS (
-    SELECT protocolo, count(DISTINCT id_pagamento) AS grupos_protocolo
+    SELECT protocolo_normalizado, count(DISTINCT id_pagamento) AS grupos_protocolo
     FROM identified
-    WHERE protocolo IS NOT NULL
-    GROUP BY protocolo
+    WHERE protocolo_normalizado IS NOT NULL
+    GROUP BY protocolo_normalizado
 ), ranked AS (
     SELECT *,
            count(*) OVER (PARTITION BY id_pagamento) AS quantidade_comprovantes,
@@ -57,7 +58,7 @@ WITH base AS (
     HAVING count(*) = 1
 )
 SELECT
-    p.id_pagamento, p.protocolo, p.data_pagamento, p.valor,
+    p.id_pagamento, p.protocolo, p.protocolo_normalizado, p.data_pagamento, p.valor,
     p.favorecido, p.favorecido_normalizado, p.cnpj,
     f.razao_social, f.razao_social_normalizada,
     p.centro_custo, c.descricao AS descricao_centro_custo,
@@ -79,6 +80,6 @@ SELECT
         ELSE 'VIA_CANDIDATA'
     END AS status_consolidacao
 FROM ranked p
-LEFT JOIN protocol_stats s ON p.protocolo = s.protocolo
+LEFT JOIN protocol_stats s ON p.protocolo_normalizado = s.protocolo_normalizado
 LEFT JOIN fornecedores f ON p.cnpj = f.cnpj
 LEFT JOIN centros c ON p.centro_custo = c.codigo
