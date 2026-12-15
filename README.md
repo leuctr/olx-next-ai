@@ -175,10 +175,10 @@ A base oficial contém 150 mil registros de comprovantes e 8 mil solicitações.
 | --- | --- |
 | Raw | Preservar os arquivos fornecidos. |
 | Bronze | Extrair registros, identificar origem e registrar rejeições de parsing. |
-| Silver | Padronizar datas, valores, CNPJ, nomes e formas de pagamento, mantendo os campos originais de identificação e pagamento na V2. |
+| Silver | Padronização de datas, valores, CNPJ, nomes e formas de pagamento, preservando os campos originais para garantir rastreabilidade e apoiar a interpretação dos dados pela IA. |
 | Gold | Enriquecer pagamentos e solicitações com cadastros, grupos de pagamento, vias e indicadores de consistência. |
 
-A V2 preserva todas as linhas extraídas de pagamentos, inclusive vias anteriores e chaves incompletas. O agrupamento lógico não elimina comprovantes.
+A arquitetura atual preserva todas as linhas extraídas de pagamentos, inclusive vias anteriores e chaves incompletas. O agrupamento lógico não elimina comprovantes.
 
 Na execução inicial foram extraídos 149.909 registros de pagamentos e 8.000 solicitações. Foram identificadas 91 rejeições estruturais: 64 TXT com largura inválida, 18 TXT com estrutura inválida (12 delimitados por ponto e vírgula e 6 por pipe) e 9 XML malformados.
 
