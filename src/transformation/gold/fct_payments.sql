@@ -1,7 +1,7 @@
 -- Uma linha por comprovante; grupos e vias são metadados, não filtros.
 WITH base AS (
     SELECT p.*,
-           CASE WHEN protocolo IS NOT NULL
+           CASE WHEN status_parsing <> 'RECUPERACAO_PARCIAL' AND protocolo IS NOT NULL
                   AND data_pagamento IS NOT NULL
                   AND valor IS NOT NULL
                   AND cnpj IS NOT NULL
@@ -68,8 +68,10 @@ SELECT
     p.protocolo_original, p.data_pagamento_original, p.valor_original,
     p.favorecido_original, p.cnpj_original, p.centro_custo_original,
     p.forma_pagamento_original, p.via_original, p.unidade_valor_original,
+    p.status_parsing, p.motivo_recuperacao,
     coalesce(s.grupos_protocolo, 0) AS grupos_protocolo,
     CASE
+        WHEN p.status_parsing = 'RECUPERACAO_PARCIAL' THEN 'RECUPERACAO_PARCIAL'
         WHEN NOT p.chave_completa THEN 'CHAVE_INCOMPLETA'
         WHEN s.grupos_protocolo > 1 THEN 'PROTOCOLO_AMBIGUO'
         WHEN p.vias_desconhecidas > 0 THEN 'VIA_DESCONHECIDA'
