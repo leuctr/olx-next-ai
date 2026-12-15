@@ -3,7 +3,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 import re
 import unicodedata
-from .guardrails import authorized
+from .guardrails import authorized, normalize_protocol
 
 MAX_CANDIDATES = 25
 FIELDS = ("protocolo", "fornecedor", "cnpj", "data_inicio", "data_fim", "valor", "valor_tolerancia")
@@ -40,10 +40,12 @@ def buscar_comprovantes(con, request, filters):
     clauses, params = [], []
     for k in ("protocolo", "cnpj"):
         if k in f:
-            v = f[k].upper() if k == "protocolo" else re.sub(r"\D", "", f[k])
+            v = normalize_protocol(f[k]) if k == "protocolo" else re.sub(r"\D", "", f[k])
+            if k == "protocolo" and not v:
+                raise ValueError("Protocolo inválido")
             if k == "cnpj" and len(v) != 14:
                 raise ValueError("CNPJ deve ter 14 dígitos")
-            clauses.append(f"{k} = ?")
+            clauses.append("regexp_replace(upper(protocolo), '[^A-Z0-9]', '', 'g') = ?" if k == "protocolo" else "cnpj = ?")
             params.append(v)
     if "fornecedor" in f:
         name = normalize(f["fornecedor"])
