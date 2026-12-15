@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 
 PROMPT = Path(__file__).resolve().parents[2] / "prompts" / "payment_agent.xml"
 MAX_TOOL_ROUNDS = 4
+MIN_CALL_INTERVAL_SECONDS = 5.0
 
 def render_prompt(payload):
     root = ET.parse(PROMPT).getroot()
@@ -54,6 +55,18 @@ def gemini_provider(model=None):
                           http_options=types.HttpOptions(api_version="v1beta", timeout=120000))
     model = model or os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     history = []
+    # Compartilhado entre todos os pedidos deste provedor; não reiniciar
+    # junto com o histórico de uma solicitação.
+    last_call_started = None
+
+    def throttle():
+        nonlocal last_call_started
+        if last_call_started is not None:
+            remaining = MIN_CALL_INTERVAL_SECONDS - (time.monotonic() - last_call_started)
+            if remaining > 0:
+                time.sleep(remaining)
+        last_call_started = time.monotonic()
+
     usage = {"tokens_input": 0, "tokens_output": 0, "tokens_total": 0, "chamadas_llm": 0}
     def provider(messages, tools):
         if len(messages) == 1:
@@ -74,6 +87,7 @@ def gemini_provider(model=None):
             system_instruction=messages[0]["content"], tools=declarations,
             automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True))
         for attempt in range(4):
+            throttle()
             usage["chamadas_llm"] += 1
             try:
                 response = client.models.generate_content(model=model, contents=history, config=config)
