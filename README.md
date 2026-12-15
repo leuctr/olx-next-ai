@@ -180,7 +180,20 @@ A base oficial contém 150 mil registros de comprovantes e 8 mil solicitações.
 
 A V2 preserva todas as linhas extraídas de pagamentos, inclusive vias anteriores e chaves incompletas. O agrupamento lógico não elimina comprovantes.
 
-Na execução inicial foram extraídos 149.909 registros de pagamentos e 8.000 solicitações. Os 91 registros não recuperados na ingestão permanecem como pendência de qualidade. A contagem da Gold reconstruída deve ser reconciliada com a Silver antes da entrega.
+Na execução inicial foram extraídos 149.909 registros de pagamentos e 8.000 solicitações. Foram identificadas 91 rejeições estruturais: 64 TXT com largura inválida, 18 TXT com estrutura inválida (12 delimitados por ponto e vírgula e 6 por pipe) e 9 XML malformados.
+
+A ingestão foi ajustada para recuperar campos identificáveis, preservar o conteúdo original na Bronze e propagar o status `RECUPERACAO_PARCIAL` e o motivo da recuperação até a Gold. Campos indeterminados permanecem nulos; registros parcialmente recuperados exigem revisão humana para liberação do comprovante.
+
+### Reconciliação validada em 15/12/2026
+
+| Indicador | Inicial | Após recuperação |
+| --- | ---: | ---: |
+| Pagamentos na Silver | 149.909 | 150.000 |
+| Pagamentos na Gold | 149.157 (V1 consolidada) | 150.000 |
+| Solicitações na Gold | 8.000 | 8.000 |
+| Cobertura estrutural de pagamentos na Silver | 99,94% | 100% |
+
+As contagens de Silver e Gold foram confirmadas na execução local. A cobertura estrutural integral não implica completude ou exatidão de todos os campos: a validação individual dos 91 registros recuperados permanece pendente.
 
 ## 6. Funcionamento do agente
 
@@ -246,7 +259,7 @@ A execução sequencial e as cotas da API são limitações para o processamento
 
 **Implementado:** ingestão multiformato, transformações SQL, catálogo analítico, agente com tool calling, controle de acesso, guardrails, checkpoints, auditoria e avaliação rotulada.
 
-**Em desenvolvimento:** validação V2, recuperação das rejeições, ampliação dos testes, processamento final, documentação de arquitetura, relatório de qualidade, registro do uso de IA e estimativa de custos.
+**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, ampliação dos testes, processamento final, documentação de arquitetura, relatório de qualidade, registro do uso de IA e estimativa de custos.
 
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
