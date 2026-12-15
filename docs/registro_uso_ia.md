@@ -22,6 +22,7 @@ As decisões arquiteturais foram conduzidas pelo candidato. A IA foi utilizada c
 | Escopo do saneamento | O candidato rejeitou o aprofundamento desnecessário das inconsistências cadastrais, priorizando a documentação, o tratamento operacional e a recomendação de correção na origem. |
 | Implementação e testes | Código e cenários de teste desenvolvidos com apoio do ChatGPT, executados e acompanhados pelo candidato no Codespaces. |
 | Avaliação do agente | Análise colaborativa dos resultados, com identificação de problemas de recuperação, contexto de autorização e validação das decisões. |
+| Frequência de execução e projeção de custos | Proposta pelo candidato: três execuções diárias, às 09h, 13h30 e 16h, com 1.000 solicitações por lote. A IA apoiou apenas o cálculo e a documentação da estimativa em dólares e reais. |
 
 ## Exemplos de instruções durante o desenvolvimento
 
