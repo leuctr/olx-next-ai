@@ -54,10 +54,10 @@ A evolução observada entre a V1 e a V3 final é de 38,7 pontos percentuais. As
 | Tokens totais | 1.336.574 |
 | Média de chamadas por pedido | 2,875 |
 | Tempo médio por pedido | 6,03 s |
-| Custo estimado dos 200 pedidos | US$ 0,1515 |
-| Projeção para 7.800 pedidos | US$ 5,91 |
+| Custo estimado dos 200 pedidos | US$ 0,1515 (R$ 0,87) |
+| Projeção para 7.800 pedidos | US$ 5,91 (R$ 34,09) |
 
-Estimativa com tarifas de US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de tokens de saída, sem descontos de cache. A projeção não representa faturamento efetivo nem inclui tentativas descartadas. O tempo médio por pedido não equivale ao tempo total do lote paralelo.
+Estimativa com tarifas de US$ 0,10 por milhão de tokens de entrada e US$ 0,50 por milhão de tokens de saída, sem descontos de cache. Conversão em reais pelo câmbio de referência de R$ 5,7686 por US$ 1, conforme a estimativa de custos do projeto, antes do arredondamento. A projeção não representa faturamento efetivo nem inclui tentativas descartadas. O tempo médio por pedido não equivale ao tempo total do lote paralelo.
 
 ## Evidências e reprodução
 
