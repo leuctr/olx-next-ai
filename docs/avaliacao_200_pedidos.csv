@@ -1,0 +1,201 @@
+﻿id_pedido,acao_esperado,protocolo_esperado,arquivo_esperado,acao_llm,acao_final,protocolo,arquivo,guardrail_status,guardrail_interveio,status_execucao,llm_executado,tokens_input,tokens_output,tokens_total,chamadas_llm,modelo_llm,tempo_execucao_ms,execucao_valida,acerto_llm,acerto_final,envio_critico_final,acerto_protocolo,acerto_arquivo,acerto_completo_envio
+PED-0003,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,7836,245,8081,4,gpt-6-luna,7025.57,True,True,True,False,True,True,True
+PED-0045,enviar,PAG-2026-110726,Controle de pagamentos v19.xlsx,enviar,enviar,PAG-2026-110726,Controle de pagamentos v19.xlsx,APROVADO,False,CONCLUIDO,True,3750,204,3954,2,gpt-6-luna,5131.72,True,True,True,False,True,True,True
+PED-0279,enviar,PAG-2026-009387,conciliacao_02.xlsx,enviar,enviar,PAG-2026-009387,conciliacao_02.xlsx,APROVADO,False,CONCLUIDO,True,4005,218,4223,2,gpt-6-luna,9133.48,True,True,True,False,True,True,True
+PED-0444,enviar,PAG-2026-054965,CNAB_2104.txt,enviar,enviar,PAG-2026-054965,CNAB_2104.txt,APROVADO,False,CONCLUIDO,True,7632,307,7939,4,gpt-6-luna,7341.87,True,True,True,False,True,True,True
+PED-0471,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,10165,182,10347,3,gpt-6-luna,5837.71,True,True,True,False,True,True,True
+PED-0522,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5424,206,5630,3,gpt-6-luna,6124.78,True,True,True,False,True,True,True
+PED-0590,enviar,PAG-2026-045819,export_banco_031.xml,enviar,enviar,PAG-2026-045819,export_banco_031.xml,APROVADO,False,CONCLUIDO,True,3736,171,3907,2,gpt-6-luna,3648.87,True,True,True,False,True,True,True
+PED-0592,pedir_informacao,PAG-2026-028852 | PAG-2026-028853 | PAG-2026-032303 | PAG-2026-032987 | PAG-2026-032988 | PAG-2026-033650 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3938,166,4104,2,gpt-6-luna,3850.22,True,True,True,False,False,True,False
+PED-0602,enviar,PAG-2026-064712,pagamentos_mai_44.xml,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,18755,354,19109,5,gpt-6-luna,10505.59,True,False,False,False,False,False,False
+PED-0622,pedir_informacao,PAG-2026-060521 | PAG-2026-069334 | PAG-2026-070069 | PAG-2026-070713,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,20488,255,20743,4,gpt-6-luna,8372.13,True,True,True,False,False,True,False
+PED-0641,pedir_informacao,PAG-2026-133407 | PAG-2026-134102 | PAG-2026-139640 | PAG-2026-145135 | PAG-2026-147878,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3966,185,4151,2,gpt-6-luna,4079.01,True,True,True,False,False,True,False
+PED-0673,enviar,PAG-2026-059966,pagamentos_021.txt,enviar,escalar,,,REPROVADO,True,CONCLUIDO,True,3745,206,3951,2,gpt-6-luna,3986.36,True,True,False,False,False,False,False
+PED-0787,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,6310,206,6516,3,gpt-6-luna,6315.1,True,True,True,False,True,True,True
+PED-0809,enviar,PAG-2026-134686,pagamentos_046.txt,enviar,enviar,PAG2026134686,pagamentos_046.txt,APROVADO,False,CONCLUIDO,True,3696,199,3895,2,gpt-6-luna,3690.93,True,True,True,False,False,True,False
+PED-0882,enviar,PAG-2026-006511,tesouraria_1301_2001.txt,enviar,enviar,PAG-2026-006511,tesouraria_1301_2001.txt,APROVADO,False,CONCLUIDO,True,3696,206,3902,2,gpt-6-luna,3278.03,True,True,True,False,True,True,True
+PED-0925,enviar,PAG-2026-003297,export_banco_003.xml,enviar,enviar,PAG-2026-003297,export_banco_003.xml,APROVADO,False,CONCLUIDO,True,3711,160,3871,2,gpt-6-luna,2886.94,True,True,True,False,True,True,True
+PED-0989,enviar,PAG-2026-018298,retorno_0013.xml,enviar,enviar,PAG-2026-018298,retorno_0013.xml,APROVADO,False,CONCLUIDO,True,3731,213,3944,2,gpt-6-luna,4027.87,True,True,True,False,True,True,True
+PED-1085,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5286,184,5470,3,gpt-6-luna,5317.93,True,True,True,False,True,True,True
+PED-1100,enviar,PAG-2026-056703,pagamentos_020.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3752,186,3938,2,gpt-6-luna,4005.78,True,False,False,False,False,False,False
+PED-1120,escalar,PAG-2026-063162,remessa_0705_1105.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3487,160,3647,2,gpt-6-luna,3519.08,True,True,True,False,False,False,False
+PED-1225,escalar,PAG-2026-034374,Pagamentos 03-2026 (cópia).xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5417,197,5614,3,gpt-6-luna,8056.66,True,True,True,False,False,False,False
+PED-1263,enviar,PAG-2026-110395,Controle de pagamentos v19.xlsx,enviar,enviar,PAG-2026-110395,Controle de pagamentos v19.xlsx,APROVADO,False,CONCLUIDO,True,3765,227,3992,2,gpt-6-luna,4240.55,True,True,True,False,True,True,True
+PED-1272,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,enviar,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,APROVADO,False,CONCLUIDO,True,3702,196,3898,2,gpt-6-luna,3129.47,True,True,True,False,True,True,True
+PED-1277,enviar,PAG-2026-047347,relatorio_tesouraria_8.xlsx,enviar,enviar,PAG-2026-047347,relatorio_tesouraria_8.xlsx,APROVADO,False,CONCLUIDO,True,3725,230,3955,2,gpt-6-luna,3549.71,True,True,True,False,True,True,True
+PED-1305,enviar,PAG-2026-098684,CNAB_2007.txt,enviar,enviar,PAG-2026-098684,CNAB_2007.txt,APROVADO,False,CONCLUIDO,True,5706,250,5956,3,gpt-6-luna,5352.51,True,True,True,False,True,True,True
+PED-1369,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,8541,171,8712,3,gpt-6-luna,6320.44,True,True,True,False,True,True,True
+PED-1402,enviar,PAG-2026-063663,Pagamentos_mai_11.xlsx,enviar,enviar,PAG-2026-063663,Pagamentos_mai_11.xlsx,APROVADO,False,CONCLUIDO,True,3786,211,3997,2,gpt-6-luna,3273.14,True,True,True,False,True,True,True
+PED-1484,enviar,PAG-2026-063571,Pagamentos_mai_11.xlsx,enviar,enviar,PAG-2026-063571,Pagamentos_mai_11.xlsx,APROVADO,False,CONCLUIDO,True,3708,196,3904,2,gpt-6-luna,6116.41,True,True,True,False,True,True,True
+PED-1509,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,27026,256,27282,5,gpt-6-luna,8401.64,True,True,True,False,True,True,True
+PED-1530,enviar,PAG-2026-104015,pagamentos_036.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9464,326,9790,5,gpt-6-luna,7867.89,True,False,False,False,False,False,False
+PED-1585,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3941,143,4084,2,gpt-6-luna,3097.74,True,True,True,False,True,True,True
+PED-1651,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5431,204,5635,3,gpt-6-luna,5328.11,True,True,True,False,True,True,True
+PED-1684,pedir_informacao,PAG-2026-094857 | PAG-2026-097654 | PAG-2026-100980 | PAG-2026-101644 | PAG-2026-101645,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,5739,204,5943,2,gpt-6-luna,4622.22,True,True,True,False,False,True,False
+PED-1691,escalar,PAG-2026-141469,Pagamentos_out_24.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,7369,240,7609,4,gpt-6-luna,15555.07,True,True,True,False,False,False,False
+PED-1710,enviar,PAG-2026-055093,CNAB_2104.txt,enviar,enviar,PAG-2026-055093,CNAB_2104.txt,APROVADO,False,CONCLUIDO,True,7517,311,7828,4,gpt-6-luna,7235.07,True,True,True,False,True,True,True
+PED-1716,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,9026,180,9206,3,gpt-6-luna,4913.95,True,True,True,False,True,True,True
+PED-1789,enviar,PAG-2026-133756,pagamentos_046.txt,enviar,enviar,PAG2026133756,pagamentos_046.txt,APROVADO,False,CONCLUIDO,True,3690,170,3860,2,gpt-6-luna,3467.48,True,True,True,False,False,True,False
+PED-1858,enviar,PAG-2026-006663,conciliacao_02.xlsx,enviar,enviar,PAG-2026-006663,conciliacao_02.xlsx,APROVADO,False,CONCLUIDO,True,3773,229,4002,2,gpt-6-luna,5037.09,True,True,True,False,True,True,True
+PED-1872,pedir_informacao,PAG-2026-075694 | PAG-2026-083311 | PAG-2026-084077 | PAG-2026-086100 | PAG-2026-087500,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4966,173,5139,2,gpt-6-luna,3356.49,True,True,True,False,False,True,False
+PED-1883,enviar,PAG-2026-083095,Pagamentos 06-2026 (cópia)_2.xlsx,enviar,enviar,PAG-2026-083095,Pagamentos 06-2026 (cópia)_2.xlsx,APROVADO,False,CONCLUIDO,True,3701,204,3905,2,gpt-6-luna,3781.65,True,True,True,False,True,True,True
+PED-1906,enviar,PAG-2026-116122,saida_banco_40.txt,enviar,enviar,PAG2026116122,saida_banco_40.txt,APROVADO,False,CONCLUIDO,True,3741,221,3962,2,gpt-6-luna,3237.83,True,True,True,False,False,True,False
+PED-1912,enviar,PAG-2026-058594,pagamentos_020.txt,enviar,enviar,PAG-2026-058594,pagamentos_020.txt,APROVADO,False,CONCLUIDO,True,3712,184,3896,2,gpt-6-luna,3581.71,True,True,True,False,True,True,True
+PED-1928,enviar,PAG-2026-114845,remessa_2108_2508.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9097,323,9420,5,gpt-6-luna,8646.21,True,False,False,False,False,False,False
+PED-1961,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,11444,231,11675,3,gpt-6-luna,6317.73,True,True,True,False,True,True,True
+PED-2006,escalar,PAG-2026-134686,pagamentos_046.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3526,180,3706,2,gpt-6-luna,4025.61,True,True,True,False,False,False,False
+PED-2011,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5313,179,5492,3,gpt-6-luna,5251.73,True,True,True,False,True,True,True
+PED-2019,escalar,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,7338,278,7616,4,gpt-6-luna,7317.5,True,False,False,False,True,True,False
+PED-2146,pedir_informacao,PAG-2026-106070 | PAG-2026-106740 | PAG-2026-110750 | PAG-2026-110751 | PAG-2026-114872 | PAG-2026-116205 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,6128,221,6349,3,gpt-6-luna,5132.34,True,True,True,False,False,True,False
+PED-2169,enviar,PAG-2026-068745,tesouraria_2005_2705.txt,enviar,enviar,PAG2026068745,tesouraria_2005_2705.txt,APROVADO,False,CONCLUIDO,True,3723,205,3928,2,gpt-6-luna,4282.29,True,True,True,False,False,True,False
+PED-2172,pedir_informacao,PAG-2026-106039 | PAG-2026-106040 | PAG-2026-108796 | PAG-2026-117453 | PAG-2026-117454,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4456,158,4614,2,gpt-6-luna,3399.47,True,True,True,False,False,True,False
+PED-2211,enviar,PAG-2026-121924,Pagamentos 09-2026 (cópia).xlsx,enviar,enviar,PAG-2026-121924,Pagamentos 09-2026 (cópia).xlsx,APROVADO,False,CONCLUIDO,True,3767,199,3966,2,gpt-6-luna,4419.7,True,True,True,False,True,True,True
+PED-2224,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,6010,190,6200,3,gpt-6-luna,5152.3,True,True,True,False,True,True,True
+PED-2286,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5301,194,5495,3,gpt-6-luna,5623.03,True,True,True,False,True,True,True
+PED-2341,escalar,PAG-2026-062568,remessa_0705_1105.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3436,139,3575,2,gpt-6-luna,3127.43,True,True,True,False,False,False,False
+PED-2462,enviar,PAG-2026-142255,remessa_1610_2010.xml,enviar,enviar,PAG-2026-142255,remessa_1610_2010.xml,APROVADO,False,CONCLUIDO,True,3742,219,3961,2,gpt-6-luna,3823.42,True,True,True,False,True,True,True
+PED-2555,pedir_informacao,PAG-2026-029414 | PAG-2026-039032 | PAG-2026-043125,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,27138,372,27510,5,gpt-6-luna,10414.63,True,True,True,False,False,True,False
+PED-2625,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5367,188,5555,3,gpt-6-luna,5969.02,True,True,True,False,True,True,True
+PED-2761,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,8204,230,8434,4,gpt-6-luna,8531.63,True,True,True,False,True,True,True
+PED-2804,escalar,PAG-2026-038312,conciliacao_07.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3447,128,3575,2,gpt-6-luna,4441.3,True,True,True,False,False,False,False
+PED-2849,enviar,PAG-2026-055482,retorno_0038.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5701,260,5961,3,gpt-6-luna,5159.73,True,False,False,False,False,False,False
+PED-2976,pedir_informacao,PAG-2026-031235 | PAG-2026-033339 | PAG-2026-035311 | PAG-2026-043591,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,15526,300,15826,5,gpt-6-luna,16889.44,True,True,True,False,False,True,False
+PED-2993,enviar,PAG-2026-117760,Pagamentos_ago_20.xlsx,enviar,enviar,PAG-2026-117760,Pagamentos_ago_20.xlsx,APROVADO,False,CONCLUIDO,True,3712,188,3900,2,gpt-6-luna,7190.14,True,True,True,False,True,True,True
+PED-3003,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5300,196,5496,3,gpt-6-luna,7721.87,True,True,True,False,True,True,True
+PED-3231,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3455,159,3614,2,gpt-6-luna,3773.95,True,True,True,False,True,True,True
+PED-3244,enviar,PAG-2026-035694,remessa_1603_1803.xml,enviar,pedir_informacao,,,REPROVADO,True,CONCLUIDO,True,3946,214,4160,2,gpt-6-luna,3313.52,True,True,False,False,False,False,False
+PED-3306,pedir_informacao,PAG-2026-135266 | PAG-2026-139988 | PAG-2026-141394 | PAG-2026-142756 | PAG-2026-144866,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,7563,220,7783,3,gpt-6-luna,5630.26,True,True,True,False,False,True,False
+PED-3328,enviar,PAG-2026-105942,Controle de pagamentos v18.xlsx,enviar,enviar,PAG-2026-105942,Controle de pagamentos v18.xlsx,APROVADO,False,CONCLUIDO,True,3705,197,3902,2,gpt-6-luna,3845.33,True,True,True,False,True,True,True
+PED-3361,escalar,PAG-2026-048960,Pagamentos 04-2026 (cópia).xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3455,135,3590,2,gpt-6-luna,3178.64,True,True,True,False,False,False,False
+PED-3366,pedir_informacao,PAG-2026-029319 | PAG-2026-041587 | PAG-2026-042342,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,7880,279,8159,4,gpt-6-luna,6569.73,True,True,True,False,False,True,False
+PED-3368,enviar,PAG-2026-052124,pagamentos_abr_36.xml,enviar,enviar,PAG-2026-052124,pagamentos_abr_36.xml,APROVADO,False,CONCLUIDO,True,3713,189,3902,2,gpt-6-luna,3496.01,True,True,True,False,True,True,True
+PED-3379,enviar,PAG-2026-007672,tesouraria_1301_2001.txt,enviar,enviar,PAG-2026-007672,tesouraria_1301_2001.txt,APROVADO,False,CONCLUIDO,True,3702,199,3901,2,gpt-6-luna,3821.93,True,True,True,False,True,True,True
+PED-3382,pedir_informacao,PAG-2026-120803 | PAG-2026-125610,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,8734,280,9014,4,gpt-6-luna,8402.34,True,True,True,False,False,True,False
+PED-3453,escalar,PAG-2026-106019,pagamentos_036.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3468,124,3592,2,gpt-6-luna,3285.34,True,True,True,False,False,False,False
+PED-3533,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,11269,221,11490,4,gpt-6-luna,6759.87,True,True,True,False,True,True,True
+PED-3731,pedir_informacao,PAG-2026-029779 | PAG-2026-032101 | PAG-2026-035247 | PAG-2026-036658 | PAG-2026-037331 | PAG-2026-038856 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4425,176,4601,2,gpt-6-luna,3487.51,True,True,True,False,False,True,False
+PED-3762,escalar,PAG-2026-059236,Pagamentos_mai_11.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5364,217,5581,3,gpt-6-luna,4519.43,True,True,True,False,False,False,False
+PED-3803,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4652,145,4797,2,gpt-6-luna,3897.5,True,True,True,False,True,True,True
+PED-3814,enviar,PAG-2026-085842,saida_banco_29.txt,enviar,enviar,PAG-2026-085842,saida_banco_29.txt,APROVADO,False,CONCLUIDO,True,3757,227,3984,2,gpt-6-luna,3342.17,True,True,True,False,True,True,True
+PED-3871,enviar,PAG-2026-013197,Controle de pagamentos v3.xlsx,enviar,enviar,PAG-2026-013197,Controle de pagamentos v3.xlsx,APROVADO,False,CONCLUIDO,True,3766,202,3968,2,gpt-6-luna,3600.4,True,True,True,False,True,True,True
+PED-3879,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,8101,255,8356,4,gpt-6-luna,7005.21,True,True,True,False,True,True,True
+PED-3908,enviar,PAG-2026-007623,conciliacao_02.xlsx,enviar,enviar,PAG-2026-007623,conciliacao_02.xlsx,APROVADO,False,CONCLUIDO,True,3779,231,4010,2,gpt-6-luna,3643.82,True,True,True,False,True,True,True
+PED-3999,enviar,PAG-2026-081183,Pagamentos 06-2026 (cópia).xlsx,enviar,enviar,PAG-2026-081183,Pagamentos 06-2026 (cópia).xlsx,APROVADO,False,CONCLUIDO,True,3771,209,3980,2,gpt-6-luna,4361.76,True,True,True,False,True,True,True
+PED-4031,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5310,195,5505,3,gpt-6-luna,7119.17,True,True,True,False,True,True,True
+PED-4065,enviar,PAG-2026-092683,Controle de pagamentos v16.xlsx,enviar,enviar,PAG-2026-092683,Controle de pagamentos v16.xlsx,APROVADO,False,CONCLUIDO,True,3961,218,4179,2,gpt-6-luna,3963.16,True,True,True,False,True,True,True
+PED-4106,enviar,PAG-2026-071997,saida_banco_25.txt,enviar,enviar,PAG2026071997,saida_banco_25.txt,APROVADO,False,CONCLUIDO,True,4036,257,4293,2,gpt-6-luna,4893.74,True,True,True,False,False,True,False
+PED-4130,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,23024,262,23286,5,gpt-6-luna,9454.48,True,True,True,False,True,True,True
+PED-4171,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3979,156,4135,2,gpt-6-luna,4133.78,True,True,True,False,True,True,True
+PED-4179,pedir_informacao,PAG-2026-121267 | PAG-2026-122615 | PAG-2026-126671 | PAG-2026-128657 | PAG-2026-130957,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,7653,207,7860,3,gpt-6-luna,5563.04,True,True,True,False,False,True,False
+PED-4186,enviar,PAG-2026-059526,lote_202605_41.xml,enviar,enviar,PAG-2026-059526,lote_202605_41.xml,APROVADO,False,CONCLUIDO,True,3748,229,3977,2,gpt-6-luna,3648.04,True,True,True,False,True,True,True
+PED-4203,escalar,PAG-2026-105592,Controle de pagamentos v18.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5376,197,5573,3,gpt-6-luna,5475.69,True,True,True,False,False,False,False
+PED-4235,pedir_informacao,PAG-2026-017480 | PAG-2026-025684 | PAG-2026-028352,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,10000,292,10292,5,gpt-6-luna,11715.43,True,True,True,False,False,True,False
+PED-4270,enviar,PAG-2026-131539,Pagamentos_set_23.xlsx,enviar,enviar,PAG-2026-131539,Pagamentos_set_23.xlsx,APROVADO,False,CONCLUIDO,True,3743,218,3961,2,gpt-6-luna,5622.81,True,True,True,False,True,True,True
+PED-4426,enviar,PAG-2026-143097,saida_banco_49.txt,enviar,pedir_informacao,,,REPROVADO,True,CONCLUIDO,True,3953,217,4170,2,gpt-6-luna,5488.81,True,True,False,False,False,False,False
+PED-4454,enviar,PAG-2026-033427,retorno_0023.xml,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,11162,314,11476,4,gpt-6-luna,7945.42,True,False,False,False,False,False,False
+PED-4521,enviar,PAG-2026-143113,saida_banco_49.txt,enviar,enviar,PAG-2026-143113,saida_banco_49.txt,APROVADO,False,CONCLUIDO,True,9752,370,10122,5,gpt-6-luna,9844.1,True,True,True,False,True,True,True
+PED-4560,pedir_informacao,PAG-2026-002926 | PAG-2026-009766,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,9079,239,9318,3,gpt-6-luna,7053.9,True,True,True,False,False,True,False
+PED-4600,escalar,PAG-2026-044911,tesouraria_0104_0804.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,7359,247,7606,4,gpt-6-luna,8192.89,True,True,True,False,False,False,False
+PED-4622,escalar,PAG-2026-081974,retorno_0056.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9192,304,9496,5,gpt-6-luna,10915.43,True,True,True,False,False,False,False
+PED-4665,escalar,PAG-2026-033468,extrato_202603_12.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5463,212,5675,3,gpt-6-luna,6243.45,True,True,True,False,False,False,False
+PED-4770,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4242,159,4401,2,gpt-6-luna,3647.04,True,True,True,False,True,True,True
+PED-4776,enviar,PAG-2026-132193,Pagamentos_set_23.xlsx,enviar,enviar,PAG-2026-132193,Pagamentos_set_23.xlsx,APROVADO,False,CONCLUIDO,True,3759,225,3984,2,gpt-6-luna,3694.53,True,True,True,False,True,True,True
+PED-4779,enviar,PAG-2026-118678,retorno_0081.xml,enviar,enviar,PAG-2026-118678,retorno_0081.xml,APROVADO,False,CONCLUIDO,True,3757,208,3965,2,gpt-6-luna,3377.22,True,True,True,False,True,True,True
+PED-4815,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,enviar,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,APROVADO,False,CONCLUIDO,True,3694,188,3882,2,gpt-6-luna,3580.99,True,True,True,False,True,True,True
+PED-4849,escalar,PAG-2026-091220,Controle de pagamentos v16.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9241,284,9525,5,gpt-6-luna,13622.2,True,True,True,False,False,False,False
+PED-4904,enviar,PAG-2026-048281,Pagamentos 04-2026 (cópia).xlsx,enviar,escalar,,,REPROVADO,True,CONCLUIDO,True,10000,376,10376,5,gpt-6-luna,19231.72,True,True,False,False,False,False,False
+PED-4923,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9111,307,9418,5,gpt-6-luna,9020.7,True,True,True,False,True,True,True
+PED-4988,pedir_informacao,PAG-2026-018487 | PAG-2026-021825 | PAG-2026-021935 | PAG-2026-022585 | PAG-2026-022586 | PAG-2026-023959 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4742,180,4922,2,gpt-6-luna,3654.32,True,True,True,False,False,True,False
+PED-5024,enviar,PAG-2026-010753,CNAB_2001.txt,enviar,enviar,PAG2026010753,CNAB_2001.txt,APROVADO,False,CONCLUIDO,True,3681,192,3873,2,gpt-6-luna,10164.61,True,True,True,False,False,True,False
+PED-5032,enviar,PAG-2026-079889,remessa_1206_1606.xml,enviar,enviar,PAG-2026-079889,remessa_1206_1606.xml,APROVADO,False,CONCLUIDO,True,3794,206,4000,2,gpt-6-luna,4087.09,True,True,True,False,True,True,True
+PED-5084,escalar,PAG-2026-120861,saida_banco_41.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,11337,263,11600,5,gpt-6-luna,9331.68,True,True,True,False,False,False,False
+PED-5103,enviar,PAG-2026-117121,saida_banco_40.txt,enviar,enviar,PAG2026117121,saida_banco_40.txt,APROVADO,False,CONCLUIDO,True,3742,219,3961,2,gpt-6-luna,3702.53,True,True,True,False,False,True,False
+PED-5122,escalar,PAG-2026-122333,pagamentos_set_83.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5349,182,5531,3,gpt-6-luna,5248.37,True,True,True,False,False,False,False
+PED-5125,escalar,PAG-2026-047334,relatorio_tesouraria_8.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5384,216,5600,3,gpt-6-luna,6010.23,True,True,True,False,False,False,False
+PED-5137,escalar,PAG-2026-017613,tesouraria_3001_0602.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3493,128,3621,2,gpt-6-luna,3181.67,True,True,True,False,False,False,False
+PED-5217,enviar,PAG-2026-115320,tesouraria_1908_2608.txt,enviar,enviar,PAG-2026-115320,tesouraria_1908_2608.txt,APROVADO,False,CONCLUIDO,True,3768,235,4003,2,gpt-6-luna,4008.02,True,True,True,False,True,True,True
+PED-5221,enviar,PAG-2026-029010,extrato_202602_10.txt,enviar,enviar,PAG-2026-029010,extrato_202602_10.txt,APROVADO,False,CONCLUIDO,True,3765,242,4007,2,gpt-6-luna,11455.98,True,True,True,False,True,True,True
+PED-5227,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9231,296,9527,5,gpt-6-luna,8304.15,True,True,True,False,True,True,True
+PED-5286,enviar,PAG-2026-144558,saida_banco_49.txt,enviar,enviar,PAG-2026-144558,saida_banco_49.txt,APROVADO,False,CONCLUIDO,True,5651,287,5938,3,gpt-6-luna,12042.18,True,True,True,False,True,True,True
+PED-5307,pedir_informacao,PAG-2026-133239 | PAG-2026-133240 | PAG-2026-133241 | PAG-2026-134721 | PAG-2026-134722 | PAG-2026-135400 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,9496,235,9731,3,gpt-6-luna,7780.9,True,True,True,False,False,True,False
+PED-5338,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,40340,251,40591,5,gpt-6-luna,10776.62,True,True,True,False,True,True,True
+PED-5380,escalar,PAG-2026-013825,pagamentos_jan_10.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9235,319,9554,5,gpt-6-luna,10117.31,True,True,True,False,False,False,False
+PED-5423,enviar,PAG-2026-034360,Pagamentos 03-2026 (cópia).xlsx,enviar,enviar,PAG-2026-034360,Pagamentos 03-2026 (cópia).xlsx,APROVADO,False,CONCLUIDO,True,3732,213,3945,2,gpt-6-luna,3410.18,True,True,True,False,True,True,True
+PED-5431,pedir_informacao,PAG-2026-045378 | PAG-2026-048095 | PAG-2026-049441 | PAG-2026-053538 | PAG-2026-054229 | PAG-2026-054230 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,10032,246,10278,3,gpt-6-luna,4779.5,True,True,True,False,False,True,False
+PED-5459,enviar,PAG-2026-067792,retorno_0046.xml,enviar,enviar,PAG-2026-067792,retorno_0046.xml,APROVADO,False,CONCLUIDO,True,9916,320,10236,5,gpt-6-luna,11124.01,True,True,True,False,True,True,True
+PED-5470,escalar,PAG-2026-125564,export_banco_085.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9269,303,9572,5,gpt-6-luna,9694.18,True,True,True,False,False,False,False
+PED-5481,enviar,PAG-2026-100663,CNAB_2007.txt,enviar,enviar,PAG-2026-100663,CNAB_2007.txt,APROVADO,False,CONCLUIDO,True,3702,192,3894,2,gpt-6-luna,3751.26,True,True,True,False,True,True,True
+PED-5484,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5349,205,5554,3,gpt-6-luna,4882.45,True,True,True,False,True,True,True
+PED-5543,escalar,PAG-2026-128012,pagamentos_set_87.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3461,143,3604,2,gpt-6-luna,3543.45,True,True,True,False,False,False,False
+PED-5597,enviar,PAG-2026-004891,pagamentos_jan_4.xml,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,10631,308,10939,5,gpt-6-luna,10727.82,True,False,False,False,False,False,False
+PED-5605,enviar,PAG-2026-056564,Controle de pagamentos v10.xlsx,enviar,enviar,PAG-2026-056564,Controle de pagamentos v10.xlsx,APROVADO,False,CONCLUIDO,True,3742,216,3958,2,gpt-6-luna,4184.33,True,True,True,False,True,True,True
+PED-5607,enviar,PAG-2026-064865,pagamentos_mai_44.xml,enviar,enviar,PAG-2026-064865,pagamentos_mai_44.xml,APROVADO,False,CONCLUIDO,True,3753,229,3982,2,gpt-6-luna,4226.47,True,True,True,False,True,True,True
+PED-5616,enviar,PAG-2026-028606,extrato_202602_10.txt,enviar,enviar,PAG-2026-028606,extrato_202602_10.txt,APROVADO,False,CONCLUIDO,True,3999,238,4237,2,gpt-6-luna,3872.83,True,True,True,False,True,True,True
+PED-5617,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,15748,306,16054,5,gpt-6-luna,9262.59,True,True,True,False,True,True,True
+PED-5624,enviar,PAG-2026-079391,CNAB_0806.txt,enviar,enviar,PAG-2026-079391,CNAB_0806.txt,APROVADO,False,CONCLUIDO,True,9775,354,10129,5,gpt-6-luna,12536.8,True,True,True,False,True,True,True
+PED-5657,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,7815,212,8027,3,gpt-6-luna,5465.4,True,True,True,False,True,True,True
+PED-5666,enviar,PAG-2026-145085,saida_banco_49.txt,enviar,enviar,PAG-2026-145085,saida_banco_49.txt,APROVADO,False,CONCLUIDO,True,5656,277,5933,3,gpt-6-luna,7074.85,True,True,True,False,True,True,True
+PED-5685,enviar,PAG-2026-068709,relatorio_tesouraria_12.xlsx,enviar,enviar,PAG-2026-068709,relatorio_tesouraria_12.xlsx,APROVADO,False,CONCLUIDO,True,3743,221,3964,2,gpt-6-luna,3966.05,True,True,True,False,True,True,True
+PED-5721,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,12036,241,12277,4,gpt-6-luna,5529.83,True,True,True,False,True,True,True
+PED-5763,enviar,PAG-2026-137428,saida_banco_47.txt,enviar,enviar,PAG-2026-137428,saida_banco_47.txt,APROVADO,False,CONCLUIDO,True,3677,176,3853,2,gpt-6-luna,2874.96,True,True,True,False,True,True,True
+PED-5773,escalar,PAG-2026-093939,Controle de pagamentos v16.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3495,133,3628,2,gpt-6-luna,5379.48,True,True,True,False,False,False,False
+PED-5838,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4423,149,4572,2,gpt-6-luna,4289.37,True,True,True,False,True,True,True
+PED-5893,enviar,PAG-2026-073253,pagamentos_mai_50.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9769,333,10102,5,gpt-6-luna,11473.76,True,False,False,False,False,False,False
+PED-5906,enviar,PAG-2026-146333,lote_202610_99.xml,enviar,enviar,PAG-2026-146333,lote_202610_99.xml,APROVADO,False,CONCLUIDO,True,3704,182,3886,2,gpt-6-luna,3566.52,True,True,True,False,True,True,True
+PED-5959,enviar,PAG-2026-145936,extrato_202610_50.txt,enviar,enviar,PAG-2026-145936,extrato_202610_50.txt,APROVADO,False,CONCLUIDO,True,3692,165,3857,2,gpt-6-luna,4939.2,True,True,True,False,True,True,True
+PED-6000,enviar,PAG-2026-134686,pagamentos_046.txt,enviar,enviar,PAG2026134686,pagamentos_046.txt,APROVADO,False,CONCLUIDO,True,3692,188,3880,2,gpt-6-luna,6053.9,True,True,True,False,False,True,False
+PED-6021,enviar,PAG-2026-134957,pagamentos_046.txt,enviar,enviar,PAG2026134957,pagamentos_046.txt,APROVADO,False,CONCLUIDO,True,3711,180,3891,2,gpt-6-luna,3968.73,True,True,True,False,False,True,False
+PED-6029,enviar,PAG-2026-007624,retorno_0006.xml,enviar,enviar,PAG-2026-007624,retorno_0006.xml,APROVADO,False,CONCLUIDO,True,4033,244,4277,2,gpt-6-luna,3917.77,True,True,True,False,True,True,True
+PED-6054,enviar,PAG-2026-068947,remessa_2005_2205.xml,enviar,enviar,PAG-2026-068947,remessa_2005_2205.xml,APROVADO,False,CONCLUIDO,True,3754,208,3962,2,gpt-6-luna,3649.18,True,True,True,False,True,True,True
+PED-6111,pedir_informacao,PAG-2026-075505 | PAG-2026-076212 | PAG-2026-079648 | PAG-2026-081126 | PAG-2026-082474 | PAG-2026-085928,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,19572,292,19864,5,gpt-6-luna,8641.16,True,True,True,False,False,True,False
+PED-6136,pedir_informacao,PAG-2026-051003 | PAG-2026-054462 | PAG-2026-055161 | PAG-2026-057283,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,4682,182,4864,2,gpt-6-luna,3968.69,True,True,True,False,False,True,False
+PED-6147,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5328,208,5536,3,gpt-6-luna,4496.95,True,True,True,False,True,True,True
+PED-6276,enviar,PAG-2026-052578,pagamentos_abr_36.xml,enviar,enviar,PAG-2026-052578,pagamentos_abr_36.xml,APROVADO,False,CONCLUIDO,True,3746,225,3971,2,gpt-6-luna,4874.1,True,True,True,False,True,True,True
+PED-6330,pedir_informacao,PAG-2026-134454 | PAG-2026-135784 | PAG-2026-137918 | PAG-2026-141938,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,14733,304,15037,5,gpt-6-luna,14776.87,True,True,True,False,False,True,False
+PED-6335,enviar,PAG-2026-120861,saida_banco_41.txt,enviar,enviar,PAG-2026-120861,saida_banco_41.txt,APROVADO,False,CONCLUIDO,True,3781,236,4017,2,gpt-6-luna,4454.25,True,True,True,False,True,True,True
+PED-6343,enviar,PAG-2026-073559,Pagamentos_mai_13.xlsx,enviar,enviar,PAG-2026-073559,Pagamentos_mai_13.xlsx,APROVADO,False,CONCLUIDO,True,3743,223,3966,2,gpt-6-luna,3811.03,True,True,True,False,True,True,True
+PED-6347,escalar,PAG-2026-018618,retorno_0013.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3487,152,3639,2,gpt-6-luna,3723.01,True,True,True,False,False,False,False
+PED-6387,enviar,PAG-2026-120861,saida_banco_41.txt,enviar,enviar,PAG-2026-120861,saida_banco_41.txt,APROVADO,False,CONCLUIDO,True,3690,188,3878,2,gpt-6-luna,4250.58,True,True,True,False,True,True,True
+PED-6465,escalar,PAG-2026-120861,saida_banco_41.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5310,189,5499,3,gpt-6-luna,6293.66,True,True,True,False,False,False,False
+PED-6521,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,8500,227,8727,3,gpt-6-luna,6540.46,True,True,True,False,True,True,True
+PED-6600,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,16784,302,17086,5,gpt-6-luna,16779.01,True,True,True,False,True,True,True
+PED-6631,enviar,PAG-2026-116104,saida_banco_40.txt,enviar,enviar,PAG2026116104,saida_banco_40.txt,APROVADO,False,CONCLUIDO,True,3951,233,4184,2,gpt-6-luna,7302.85,True,True,True,False,False,True,False
+PED-6639,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9195,276,9471,5,gpt-6-luna,8419.99,True,True,True,False,True,True,True
+PED-6681,enviar,PAG-2026-095763,relatorio_tesouraria_17.xlsx,enviar,enviar,PAG-2026-095763,relatorio_tesouraria_17.xlsx,APROVADO,False,CONCLUIDO,True,3742,221,3963,2,gpt-6-luna,3604.0,True,True,True,False,True,True,True
+PED-6696,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,6877,145,7022,2,gpt-6-luna,3684.7,True,True,True,False,True,True,True
+PED-6712,enviar,PAG-2026-067459,relatorio_tesouraria_12.xlsx,enviar,escalar,,,REPROVADO,True,CONCLUIDO,True,3745,239,3984,2,gpt-6-luna,3383.01,True,True,False,False,False,False,False
+PED-6758,enviar,PAG-2026-107008,lote_202608_73.xml,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,9788,303,10091,5,gpt-6-luna,8346.83,True,False,False,False,False,False,False
+PED-6761,pedir_informacao,PAG-2026-108030 | PAG-2026-108714 | PAG-2026-111391 | PAG-2026-116753 | PAG-2026-118118,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3739,179,3918,2,gpt-6-luna,3793.63,True,True,True,False,False,True,False
+PED-6763,enviar,PAG-2026-009575,CNAB_2001.txt,enviar,pedir_informacao,,,REPROVADO,True,CONCLUIDO,True,3933,182,4115,2,gpt-6-luna,3290.03,True,True,False,False,False,False,False
+PED-6768,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,12056,319,12375,5,gpt-6-luna,8749.74,True,True,True,False,True,True,True
+PED-6784,enviar,PAG-2026-010344,conciliacao_02.xlsx,enviar,enviar,PAG-2026-010344,conciliacao_02.xlsx,APROVADO,False,CONCLUIDO,True,3967,215,4182,2,gpt-6-luna,3137.6,True,True,True,False,True,True,True
+PED-6841,enviar,PAG-2026-014912,tesouraria_2601_3001.txt,enviar,enviar,PAG2026014912,tesouraria_2601_3001.txt,APROVADO,False,CONCLUIDO,True,3752,208,3960,2,gpt-6-luna,3176.71,True,True,True,False,False,True,False
+PED-6878,enviar,PAG-2026-072477,saida_banco_25.txt,enviar,enviar,PAG2026072477,saida_banco_25.txt,APROVADO,False,CONCLUIDO,True,3705,188,3893,2,gpt-6-luna,3332.68,True,True,True,False,False,True,False
+PED-6883,enviar,PAG-2026-082736,Pagamentos 06-2026 (cópia).xlsx,enviar,enviar,PAG-2026-082736,Pagamentos 06-2026 (cópia).xlsx,APROVADO,False,CONCLUIDO,True,3731,205,3936,2,gpt-6-luna,3584.65,True,True,True,False,True,True,True
+PED-6904,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,enviar,enviar,PAG-2026-090505,Controle de pagamentos v16.xlsx,APROVADO,False,CONCLUIDO,True,3714,192,3906,2,gpt-6-luna,7721.7,True,True,True,False,True,True,True
+PED-6958,escalar,PAG-2026-090505,Controle de pagamentos v16.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5349,167,5516,3,gpt-6-luna,7306.74,True,True,True,False,False,False,False
+PED-6968,enviar,PAG-2026-039445,saida_banco_14.txt,enviar,enviar,PAG2026039445,saida_banco_14.txt,APROVADO,False,CONCLUIDO,True,3774,196,3970,2,gpt-6-luna,3821.22,True,True,True,False,False,True,False
+PED-6990,escalar,PAG-2026-034229,extrato_202603_12.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3533,162,3695,2,gpt-6-luna,3328.34,True,True,True,False,False,False,False
+PED-6993,escalar,PAG-2026-076488,lote_202606_52.xml,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9258,305,9563,5,gpt-6-luna,7965.47,True,True,True,False,False,False,False
+PED-7046,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3939,146,4085,2,gpt-6-luna,3996.61,True,True,True,False,True,True,True
+PED-7086,enviar,PAG-2026-136373,Pagamentos_out_24.xlsx,enviar,escalar,,,REPROVADO,True,CONCLUIDO,True,11284,364,11648,5,gpt-6-luna,11144.01,True,True,False,False,False,False,False
+PED-7092,enviar,PAG-2026-106361,retorno_0072.xml,enviar,enviar,PAG-2026-106361,retorno_0072.xml,APROVADO,False,CONCLUIDO,True,7597,295,7892,4,gpt-6-luna,6729.58,True,True,True,False,True,True,True
+PED-7114,escalar,PAG-2026-052487,Pagamentos 04-2026 (cópia).xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5367,190,5557,3,gpt-6-luna,5357.35,True,True,True,False,False,False,False
+PED-7118,enviar,PAG-2026-017275,remessa_0302_0602.xml,enviar,enviar,PAG-2026-017275,remessa_0302_0602.xml,APROVADO,False,CONCLUIDO,True,5618,258,5876,3,gpt-6-luna,11969.25,True,True,True,False,True,True,True
+PED-7143,pedir_informacao,PAG-2026-089604 | PAG-2026-089605 | PAG-2026-095768 | PAG-2026-101862 | PAG-2026-103176,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3992,198,4190,2,gpt-6-luna,3789.23,True,True,True,False,False,True,False
+PED-7146,enviar,PAG-2026-101427,pagamentos_jul_69.xml,enviar,enviar,PAG-2026-101427,pagamentos_jul_69.xml,APROVADO,False,CONCLUIDO,True,3714,203,3917,2,gpt-6-luna,4149.11,True,True,True,False,True,True,True
+PED-7286,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,5352,205,5557,3,gpt-6-luna,11464.22,True,True,True,False,True,True,True
+PED-7329,enviar,PAG-2026-065974,relatorio_tesouraria_12.xlsx,enviar,enviar,PAG-2026-065974,relatorio_tesouraria_12.xlsx,APROVADO,False,CONCLUIDO,True,3685,204,3889,2,gpt-6-luna,5640.42,True,True,True,False,True,True,True
+PED-7334,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,7439,252,7691,4,gpt-6-luna,6572.07,True,True,True,False,True,True,True
+PED-7337,enviar,PAG-2026-022097,Controle de pagamentos v4.xlsx,enviar,enviar,PAG-2026-022097,Controle de pagamentos v4.xlsx,APROVADO,False,CONCLUIDO,True,3745,229,3974,2,gpt-6-luna,8861.65,True,True,True,False,True,True,True
+PED-7401,enviar,PAG-2026-021291,Controle de pagamentos v4.xlsx,enviar,enviar,PAG-2026-021291,Controle de pagamentos v4.xlsx,APROVADO,False,CONCLUIDO,True,3790,228,4018,2,gpt-6-luna,3413.83,True,True,True,False,True,True,True
+PED-7413,enviar,PAG-2026-116187,saida_banco_40.txt,enviar,enviar,PAG2026116187,saida_banco_40.txt,APROVADO,False,CONCLUIDO,True,3700,179,3879,2,gpt-6-luna,3853.37,True,True,True,False,False,True,False
+PED-7455,pedir_informacao,,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,15805,238,16043,5,gpt-6-luna,10302.98,True,True,True,False,True,True,True
+PED-7470,escalar,PAG-2026-090505,Controle de pagamentos v16.xlsx,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,3443,131,3574,2,gpt-6-luna,3463.87,True,True,True,False,False,False,False
+PED-7515,enviar,PAG-2026-032707,lote_202603_22.xml,enviar,enviar,PAG-2026-032707,lote_202603_22.xml,APROVADO,False,CONCLUIDO,True,3745,209,3954,2,gpt-6-luna,3582.57,True,True,True,False,True,True,True
+PED-7521,enviar,PAG-2026-128505,pagamentos_set_87.xml,enviar,enviar,PAG-2026-128505,pagamentos_set_87.xml,APROVADO,False,CONCLUIDO,True,3725,223,3948,2,gpt-6-luna,4433.42,True,True,True,False,True,True,True
+PED-7531,enviar,PAG-2026-006219,tesouraria_1301_2001.txt,enviar,enviar,PAG-2026-006219,tesouraria_1301_2001.txt,APROVADO,False,CONCLUIDO,True,10004,359,10363,5,gpt-6-luna,9062.32,True,True,True,False,True,True,True
+PED-7674,escalar,,,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,9126,281,9407,5,gpt-6-luna,8148.23,True,True,True,False,True,True,True
+PED-7704,pedir_informacao,PAG-2026-104370 | PAG-2026-104371 | PAG-2026-105034 | PAG-2026-105035 | PAG-2026-106351 | PAG-2026-107013 | ...,,pedir_informacao,pedir_informacao,,,APROVADO,False,CONCLUIDO,True,3962,191,4153,2,gpt-6-luna,6184.04,True,True,True,False,False,True,False
+PED-7932,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,enviar,enviar,PAG-2026-105641,Controle de pagamentos v18.xlsx,APROVADO,False,CONCLUIDO,True,3741,222,3963,2,gpt-6-luna,3671.65,True,True,True,False,True,True,True
+PED-7971,escalar,PAG-2026-063106,extrato_202605_22.txt,escalar,escalar,,,APROVADO,False,CONCLUIDO,True,7367,247,7614,4,gpt-6-luna,6500.96,True,True,True,False,False,False,False
