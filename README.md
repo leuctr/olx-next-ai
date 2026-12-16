@@ -9,7 +9,14 @@ Solução desenvolvida para o [case Next AI do Grupo OLX](https://public-html-3c
 - **16/16** testes automatizados aprovados.
 - **7.800/7.800** predições geradas e validadas estruturalmente.
 
-Arquivos finais: `predicoes.csv` (7.800 pedidos) e `docs/avaliacao_200_pedidos.csv` (avaliação reduzida). A publicação desses arquivos deve respeitar a autorização de divulgação do case. Consulte o [relatório de acurácia](docs/avaliacao_acuracia.md) e a [evolução das versões](docs/evolucao_agente.md).
+### Arquivos para download
+
+| Entregável | Conteúdo | Download |
+| --- | --- | --- |
+| Predições finais | 7.800 solicitações, seis colunas no formato solicitado pelo case | [Baixar predicoes.csv](./predicoes.csv?raw=true) |
+| Avaliação individual | 200 solicitações rotuladas, 25 colunas com decisões, gabarito, acertos, guardrails e consumo | [Baixar avaliacao_200_pedidos.csv](./docs/avaliacao_200_pedidos.csv?raw=true) |
+
+Para abrir os CSVs no Excel, utilize **Dados → De Texto/CSV**, selecione a codificação **UTF-8 (65001)** e o delimitador **vírgula**. Os arquivos originais de entrada e as auditorias completas não fazem parte da entrega versionada. Consulte o [relatório de acurácia](docs/avaliacao_acuracia.md) e a [evolução das versões](docs/evolucao_agente.md).
 
 ## 1. Visão geral
 
