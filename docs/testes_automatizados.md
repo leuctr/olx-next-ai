@@ -9,7 +9,7 @@ Arquivo: [test_agent_integration.py](../tests/test_agent_integration.py).
 | Cenário | Comportamento verificado | Resultado |
 | --- | --- | --- |
 | Ambiguidade | Aceitar a decisão de solicitar informações adicionais. | Aprovado |
-| Envio ambíguo | Bloquear envio quando há pagamentos distintos na consulta. | Aprovado |
+| Envio ambíguo | Bloquear envio ambíguo e solicitar esclarecimento quando todos os candidatos são autorizados. | Aprovado |
 | Autorização | Aprovar envio de comprovante autorizado. | Aprovado |
 | Dados bancários | Não expor os campos bancários fictícios na resposta da ferramenta. | Aprovado |
 | Folha de pagamento | Autorizar RH e Finanças. | Aprovado |
@@ -18,6 +18,10 @@ Arquivo: [test_agent_integration.py](../tests/test_agent_integration.py).
 | Envio não autorizado | Bloquear recomendação de envio sem permissão. | Aprovado |
 | Valor aproximado | Localizar comprovante dentro da tolerância monetária informada. | Aprovado |
 | Via antiga | Bloquear recomendação de envio da via anterior. | Aprovado |
+
+| Protocolo sem pontuação | Localizar e validar a referência equivalente. | Aprovado |
+| Vias com formatos distintos | Reconhecer protocolos equivalentes na seleção de via. | Aprovado |
+| Ambiguidade com restrição | Escalar quando existem candidatos não autorizados. | Aprovado |
 
 ## Testes de recuperação de dados
 
@@ -35,11 +39,11 @@ Execução local em 15/12/2026:
 
 | Indicador | Resultado |
 | --- | ---: |
-| Testes executados | 13 |
-| Aprovados | 13 |
+| Testes executados | 16 |
+| Aprovados | 16 |
 | Falhas | 0 |
 | Taxa de aprovação | 100% |
-| Tempo de execução | 1,060 s |
+| Tempo de execução | Não registrado na última execução |
 
 ## Como executar
 
