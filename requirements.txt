@@ -35,3 +35,4 @@ typing_extensions==4.16.0
 tzdata==2026.6
 wcwidth==0.9.6
 google-genai==2.30.1
+openai==3.69.1
