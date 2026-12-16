@@ -2,6 +2,15 @@
 
 Solução desenvolvida para o [case Next AI do Grupo OLX](https://public-html-3cbcc7.netlify.app/#desafio). O objetivo é reduzir o trabalho manual do Financeiro na localização de comprovantes, respeitando as permissões de acesso e encaminhando situações não resolvidas para atendimento humano.
 
+## Resultados e arquivos de entrega
+
+- **150.000** comprovantes preservados e **8.000** solicitações na Gold.
+- **91,5%** de acurácia da ação final (183/200); 70/100 envios integralmente corretos.
+- **16/16** testes automatizados aprovados.
+- **7.800/7.800** predições geradas e validadas estruturalmente.
+
+Arquivos finais: `predicoes.csv` (7.800 pedidos) e `docs/avaliacao_200_pedidos.csv` (avaliação reduzida). A publicação desses arquivos deve respeitar a autorização de divulgação do case. Consulte o [relatório de acurácia](docs/avaliacao_acuracia.md) e a [evolução das versões](docs/evolucao_agente.md).
+
 ## 1. Visão geral
 
 O agente interpreta solicitações em texto livre, consulta os comprovantes disponíveis e recomenda uma ação:
@@ -22,7 +31,7 @@ flowchart TD
     B["Pedidos CSV, Slack JSON, e-mail e cadastros"] --> C
     C --> D["Silver: normalização"]
     D --> E["Gold: enriquecimento e rastreabilidade"]
-    E --> F["Agente Gemini"]
+    E --> F["Agente LLM"]
     F -->|"Tool calling"| G["Consulta parametrizada + autorização"]
     G --> E
     G -->|"Evidências autorizadas"| F
@@ -33,7 +42,7 @@ flowchart TD
 
 - **Python:** ingestão, orquestração, integração com o modelo e validação.
 - **DuckDB, SQL e Parquet:** processamento analítico local, sem infraestrutura de banco externa.
-- **Gemini:** interpretação semântica da solicitação e decisão baseada em evidências.
+- **GPT-6 Luna (OpenAI), com Gemini nas versões anteriores:** interpretação semântica da solicitação e decisão baseada em evidências.
 - **Tool calling:** consultas controladas por parâmetros, sem acesso do modelo a SQL livre.
 - **Guardrails:** validação independente da decisão do modelo.
 - **Jupyter:** exploração, diagnóstico e avaliação reproduzível.
@@ -46,7 +55,8 @@ Os arquivos em `dags/` são orquestradores Python executáveis localmente; não 
 olx-next-ai/
 ├── dags/
 │   ├── data_pipeline.py
-│   └── payment_agent_pipeline.py
+│   ├── payment_agent_pipeline.py
+│   └── openai_batch_pipeline.py
 ├── src/
 │   ├── ingestion/
 │   ├── transformation/
@@ -57,6 +67,7 @@ olx-next-ai/
 │       ├── agent.py
 │       ├── retrieval.py
 │       ├── llm.py
+│       ├── openai_provider.py
 │       └── guardrails.py
 ├── prompts/
 │   └── payment_agent.xml
@@ -140,39 +151,22 @@ python src/transformation/run_models.py gold
 python -m unittest discover -s tests -v
 ```
 
-Os testes de integração do agente utilizam DuckDB em memória e respostas simuladas do modelo. Não exigem credenciais nem consomem tokens. Cobrem autorização, ambiguidade, seleção de vias, proteção de dados bancários, busca por valores aproximados e recuperação parcial de TXT e XML. Na execução local de 15/12/2026, os 13 testes passaram em 1,060 segundo. Consulte o [relatório de testes automatizados](docs/testes_automatizados.md).
+Os testes de integração do agente utilizam DuckDB em memória e respostas simuladas do modelo. Não exigem credenciais nem consomem tokens. Cobrem autorização, ambiguidade, seleção de vias, proteção de dados bancários, busca por valores aproximados e recuperação parcial de TXT e XML. Na execução local de 15/12/2026, os 16 testes passaram. Consulte o [relatório de testes automatizados](docs/testes_automatizados.md).
 
 ### 4.5 Configuração da API
 
-Configure `GEMINI_API_KEY_LLM` (ou `GEMINI_API_KEY`) como variável de ambiente ou segredo do Codespaces. Não insira o valor em scripts, notebooks ou commits.
+Configure `OPENAI_API_KEY` como variável de ambiente ou segredo do Codespaces, sem inserir a chave no código. O modelo final é `gpt-6-luna`. Para reproduzir as versões anteriores, configure `GEMINI_API_KEY_LLM` (ou `GEMINI_API_KEY`) e utilize o pipeline Gemini. Confirme a autorização de tratamento dos dados e os limites da API antes de executar.
 
-O modelo padrão da implementação é `gemini-3.5-flash-lite`; a variável opcional `GEMINI_MODEL` permite configurar outro identificador compatível com a API. Utilize a mesma configuração ao retomar uma avaliação.
-
-A execução com o provedor externo pressupõe autorização de uso dos dados. Confira também os limites e as condições de tratamento de dados do provedor.
-
-### 4.6 Avaliação do agente
-
-Execute primeiro uma amostra pequena dos pedidos rotulados:
+### 4.6 Avaliação e produção
 
 ```bash
-python dags/payment_agent_pipeline.py --gemini --authorized-data --treino --limit 20
+python dags/openai_batch_pipeline.py --mode evaluation --workers 8 --budget 8 --authorized-data
+python dags/openai_batch_pipeline.py --mode production --workers 8 --budget 8 --authorized-data
 ```
 
-Para avaliar os 200 pedidos do conjunto de desenvolvimento, do início:
+Execute os comandos separadamente. O primeiro seleciona os 200 pedidos do gabarito; o segundo exclui esses pedidos e seleciona os 7.800 restantes. A retomada reutiliza o checkpoint local. Para uma avaliação independente, preserve os checkpoints anteriores e utilize um ambiente de execução limpo. O orçamento é um controle preventivo estimado, não um teto garantido de cobrança.
 
-```bash
-python dags/payment_agent_pipeline.py --gemini --authorized-data --treino --limit 200
-```
-
-Caso a execução seja interrompida, retome **a mesma configuração** com:
-
-```bash
-python dags/payment_agent_pipeline.py --gemini --authorized-data --treino --limit 200 --resume
-```
-
-Alternativamente, utilize `notebooks/11_avaliacao_agente.ipynb`, selecionando o kernel do ambiente virtual. Configure `LIMIT` e `RESUME` na célula de execução. Não execute o notebook e o pipeline simultaneamente.
-
-A execução sem retomada substitui o checkpoint da versão atual. Preserve uma cópia local se precisar comparar experimentos.
+O resultado final é gerado em `outputs/production_openai/predicoes.csv`; a avaliação, em `outputs/evaluation_v3_full/evaluation_results.csv`.
 
 ## 5. Engenharia e qualidade dos dados
 
@@ -237,7 +231,7 @@ A avaliação compara a decisão original do modelo e a decisão após os guardr
 
 Baseline inicial (V1): 103 acertos em 195 execuções válidas (52,8%), com 15 envios completos corretos e nenhum envio em casos cujo gabarito exigia escalonamento. Foram utilizados dois modelos durante essa execução, portanto a métrica não representa uma avaliação isolada de um único modelo. Ausência de envios em casos de escalonamento não comprova, por si só, ausência de toda violação de acesso.
 
-A avaliação V2 está em andamento. Como os 200 exemplos orientam o desenvolvimento, não constituem um conjunto de teste independente.
+A V2 atingiu 82,5% e a V3 final, exclusivamente com GPT-6 Luna, atingiu **91,5% (183/200)**. Como os 200 exemplos orientam o desenvolvimento, não constituem um conjunto de teste independente.
 
 ### Arquivos gerados
 
@@ -254,13 +248,11 @@ A entrega final deverá conter `predicoes.csv` com exatamente 7.800 pedidos úni
 Id_pedido,acao,Protocolo,Arquivo,Justificativa,resposta_rascunho
 ```
 
-**Status:** o pipeline atual possui exportação parcial; a seleção exclusiva dos 7.800 pedidos, execução integral e validação do arquivo final ainda estão pendentes. Não utilize a exportação parcial como entrega definitiva.
+**Status:** os 7.800 pedidos foram processados e o CSV final foi validado: 7.800 IDs únicos, sem interseção com os 200 rotulados. Distribuição: 3.262 envios, 2.303 escalonamentos e 2.235 pedidos de informação. Não há gabarito para medir acurácia de produção.
 
 ## 9. Consumo e escalabilidade
 
-O provedor registra tokens de entrada e saída, número de chamadas e duração das solicitações. Há intervalo mínimo de cinco segundos entre chamadas de uma instância do provedor, novas tentativas para falhas transitórias e checkpoints para retomada.
-
-A execução sequencial e as cotas da API são limitações para o processamento integral. A [estimativa de custos](docs/estimativa_custos.md) utiliza o consumo observado na avaliação inicial e será atualizada após a avaliação final. Os contadores locais não substituem o faturamento do provedor.
+O pipeline final OpenAI utiliza oito workers na configuração executada, checkpoints SQLite, retomada dos pedidos pendentes e controle preventivo de custo. A avaliação de 200 pedidos fundamenta a projeção de US$ 5,91 para 7.800 pedidos. Consulte a [estimativa atualizada](docs/estimativa_custos.md). O valor final faturado não foi informado; contadores locais não substituem o faturamento do provedor.
 
 ## 10. Documentação complementar
 
@@ -275,7 +267,7 @@ A execução sequencial e as cotas da API são limitações para o processamento
 
 **Implementado:** ingestão multiformato, transformações SQL, catálogo analítico, agente com tool calling, controle de acesso, guardrails, checkpoints, auditoria e avaliação rotulada.
 
-**Em desenvolvimento:** validação V2, validação dos campos recuperados nos 91 registros, processamento final e atualização da estimativa de custos com a avaliação final.
+**Próximos passos operacionais:** validar individualmente os campos dos 91 registros parcialmente recuperados e tratar inconsistências na origem.
 
 **Fora do escopo atual:** integração real com Slack, e-mail ou Drive; envio automático de documentos; interface de atendimento; infraestrutura de produção e monitoramento contínuo.
 
