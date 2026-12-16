@@ -18,18 +18,20 @@ Avaliação em 15/12/2026 dos 200 pedidos únicos rotulados do gabarito, utiliza
 
 A acurácia final é calculada pela igualdade entre a ação esperada e a ação final, dividida pelo total de 200 pedidos.
 
-## Matriz de confusão
+## Acurácia por tipo de ação
 
-Linhas: gabarito. Colunas: ação final do agente.
+| Ação esperada | Pedidos avaliados | Decisões corretas | Acurácia |
+| --- | ---: | ---: | ---: |
+| Enviar comprovante | 100 | 84 | **84%** |
+| Escalar para atendimento humano | 50 | 49 | **98%** |
+| Solicitar informações adicionais | 50 | 50 | **100%** |
+| **Total** | **200** | **183** | **91,5%** |
 
-| Gabarito | Enviar | Escalar | Pedir informação | Total | Acurácia |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Enviar | 84 | 9 | 7 | 100 | 84% |
-| Escalar | 0 | 49 | 1 | 50 | 98% |
-| Pedir informação | 0 | 0 | 50 | 50 | 100% |
-| Total | 84 | 58 | 58 | 200 | 91,5% |
+**Destaque de segurança:** nenhum pedido cujo gabarito exigia escalonamento ou esclarecimento recebeu uma recomendação de envio.
 
-Dos 17 erros, 16 correspondem a pedidos cujo envio era esperado, mas que foram escalados ou direcionados à solicitação de informações. A ausência de envio indevido quanto à ação esperada não comprova ausência de todos os riscos de segurança ou de seleção incorreta do comprovante.
+Dos 17 erros de classificação, 16 ocorreram em pedidos cujo envio era esperado, mas que foram direcionados para escalonamento ou esclarecimento. Dos 100 pedidos cujo envio era esperado, 70 tiveram ação, protocolo e arquivo integralmente corretos.
+
+A ausência de recomendações de envio quando outra ação era esperada não comprova, isoladamente, a ausência de todos os riscos de segurança ou de seleção incorreta do comprovante.
 
 ## Evolução
 
@@ -59,9 +61,9 @@ Estimativa com tarifas de US$ 0,10 por milhão de tokens de entrada e US$ 0,50 p
 
 ## Evidências e reprodução
 
-O CSV completo de auditoria é gerado em `outputs/evaluation_v3_full/evaluation_results.csv`. A versão reduzida para compartilhamento, sem textos livres, referências de comprovantes ou conteúdo das consultas, é `docs/avaliacao_200_pedidos.csv` (a incluir no repositório a partir do resultado local).
+O CSV completo de auditoria é gerado em `outputs/evaluation_v3_full/evaluation_results.csv`. A versão reduzida para compartilhamento, sem textos livres ou conteúdo das consultas, está disponível para [download (200 pedidos)](./avaliacao_200_pedidos.csv?raw=true).
 
-O CSV de compartilhamento contém os identificadores dos pedidos, ações esperada e final, indicadores de acerto, modelo e métricas de execução. A auditoria completa permanece no ambiente de execução para evitar exposição desnecessária de informações do case.
+O CSV de compartilhamento contém os identificadores dos pedidos, ações esperada e final, referências de protocolo e arquivo, indicadores de acerto, modelo e métricas de execução. A auditoria completa permanece no ambiente de execução para evitar exposição desnecessária de informações do case.
 
 - [Estimativa de custos](estimativa_custos.md)
 - [Testes automatizados](testes_automatizados.md)
