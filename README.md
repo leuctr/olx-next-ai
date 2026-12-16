@@ -13,10 +13,10 @@ Solução desenvolvida para o [case Next AI do Grupo OLX](https://public-html-3c
 
 | Entregável | Conteúdo | Download |
 | --- | --- | --- |
-| Predições finais | 7.800 solicitações, seis colunas no formato solicitado pelo case | [Visualizar e baixar CSV](./predicoes.csv) |
-| Avaliação individual | 200 solicitações rotuladas, 25 colunas com decisões, gabarito, acertos, guardrails e consumo | [Visualizar e baixar CSV](./docs/avaliacao_200_pedidos.csv) |
+| Predições finais | 7.800 solicitações, seis colunas no formato solicitado pelo case | [Baixar predicoes.csv](https://github.com/leuctr/olx-next-ai/releases/download/v1.0.0/predicoes.csv) |
+| Avaliação individual | 200 solicitações rotuladas, 25 colunas com decisões, gabarito, acertos, guardrails e consumo | [Baixar avaliacao_200_pedidos.csv](https://github.com/leuctr/olx-next-ai/releases/download/v1.0.0/avaliacao_200_pedidos.csv) |
 
-Para baixar os arquivos, abra o link correspondente e clique no ícone **Download raw file** (seta para baixo), na parte superior da página do arquivo no GitHub.
+Os links acima iniciam o download direto dos arquivos da [release v1.0.0](https://github.com/leuctr/olx-next-ai/releases/tag/v1.0.0).
 
 Para abrir os CSVs no Excel, utilize **Dados → De Texto/CSV**, selecione a codificação **UTF-8 (65001)** e o delimitador **vírgula**. Os arquivos originais de entrada e as auditorias completas não fazem parte da entrega versionada. Consulte o [relatório de acurácia](docs/avaliacao_acuracia.md) e a [evolução das versões](docs/evolucao_agente.md).
 
